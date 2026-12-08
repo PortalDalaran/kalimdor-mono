@@ -1,0 +1,23 @@
+Kalimdor 第三方代码归属声明
+================================
+
+本仓库（kalimdor-mono）以 MIT License 授权，许可原文见仓库根 `LICENSE`。
+本仓库包含以下开源项目的代码，均为 MIT License。按其条款，下列版权声明与
+许可声明应随本产品的副本或实质部分一并保留。
+
+1. ruoyi-vue-pro（芋道源码）
+   https://gitee.com/zhijiantianya/ruoyi-vue-pro
+   Copyright (c) 2021 ruoyi-vue-pro
+   用于 `kalimdor-server`：模块划分、starter 命名、基础类与部分实现。
+   源码文件中保留原有 `@author 芋道源码` 等注释。
+
+2. yudao-ui-admin-vue3（芋道源码）
+   https://gitee.com/yudaocode/yudao-ui-admin-vue3
+   Copyright (c) 2021-present Archer
+   用于 `kalimdor-admin-ui`：管理端前端。
+   完整许可原文见 `kalimdor-admin-ui/LICENSE`。
+
+MIT License 允许使用、复制、修改、合并、发布、再分发、再许可与销售，
+条件是在软件的所有副本或实质部分中包含上述版权声明与许可声明。
+本仓库在此基础上增加了三端竖切、`/mcp-api` 入口与 `kalimdor-sample` 金样例等扩展，
+这些扩展部分同样以 MIT License 授权。

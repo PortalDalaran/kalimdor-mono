@@ -1,0 +1,16 @@
+.page { padding: 32rpx; }
+.card {
+  background: var(--km-surface);
+  border: 1rpx solid var(--km-border);
+  border-radius: 12rpx;
+  padding: 28rpx;
+  margin-bottom: 32rpx;
+}
+.label { display: block; color: var(--km-muted); font-size: 24rpx; }
+.value { display: block; margin-top: 8rpx; font-size: 32rpx; font-weight: 600; }
+.btn {
+  background: var(--km-primary);
+  color: #fff;
+  border-radius: 12rpx;
+}
+.btn.ghost { background: transparent; color: var(--km-primary); border: 1rpx solid var(--km-border); }

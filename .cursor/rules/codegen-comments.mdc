@@ -1,0 +1,22 @@
+---
+description: 生成或新增的代码必须带注释，对齐邻近文件风格
+alwaysApply: true
+---
+
+# 生成代码必须加注释
+
+**新建或生成**的类、接口、方法、前端 API、页面关键逻辑，必须写注释后再结束。
+
+对照同目录邻近文件（优先 `kalimdor-sample`）的注释密度与格式。
+
+## Java
+
+- 类 / 接口：Javadoc（功能说明 + `@author aohee@163.com`）
+- public 方法：说明做什么；`@param` / `@return` 与邻近 Controller、Service 一致
+- DO / VO 字段：非显而易见的业务含义要写字段注释
+
+## 前端（Vue / TS）与小程序
+
+- `api/**/index.ts` / `services/*.ts`：每个导出函数一行中文注释
+- 页面 script：查询、提交等用块注释
+- 不要写复述代码的废话注释

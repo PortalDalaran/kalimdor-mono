@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="hero">
+    <text class="brand">Kalimdor</text>
+    <text class="tagline">AI coding scaffold</text>
+  </view>
+  <view class="card" bindtap="goSample">
+    <text class="card-title">示例内容</text>
+    <text class="card-desc">金样例列表 · 新功能照此抄</text>
+  </view>
+</view>

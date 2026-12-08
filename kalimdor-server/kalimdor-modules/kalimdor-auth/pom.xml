@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.portaldalaran</groupId>
+        <artifactId>kalimdor-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>kalimdor-auth</artifactId>
+    <packaging>pom</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>
+        把鉴权功能从system包中分离出来，单独提供鉴权接口
+    </description>
+    <modules>
+        <module>kalimdor-auth-api</module>
+        <module>kalimdor-auth-biz</module>
+    </modules>
+
+</project>

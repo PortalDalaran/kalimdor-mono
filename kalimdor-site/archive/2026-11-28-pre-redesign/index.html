@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Kalimdor 是一套后端技术框架。登录、权限、审计、文件和任务已经备好，业务只写自己的流程；Agent 从受控入口取数。"
+    />
+    <meta property="og:title" content="Kalimdor · 基础模块已经写完，你从业务开始" />
+    <meta property="og:description" content="后端框架的工程图纸：分层剖面、三个支撑点、九组基础功能。" />
+    <meta property="og:type" content="website" />
+    <title>Kalimdor · 基础模块已经写完，你从业务开始</title>
+    <script>
+      ;(function () {
+        var key = 'kalimdor-site-theme'
+        // 框架页是纸面图纸，默认浅色；只有用户手动切过才跟随 localStorage
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem(key)
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
+

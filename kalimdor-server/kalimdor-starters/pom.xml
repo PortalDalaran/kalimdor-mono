@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.portaldalaran</groupId>
+        <artifactId>kalimdor</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>kalimdor-starters</artifactId>
+    <packaging>pom</packaging>
+    <name>${project.artifactId}</name>
+    <description>Spring Boot 集成层，包含所有 spring-boot-starter 模块</description>
+
+    <modules>
+        <module>kalimdor-mybatis-starter</module>
+        <module>kalimdor-redis-starter</module>
+        <module>kalimdor-mq-starter</module>
+        <module>kalimdor-job-starter</module>
+        <module>kalimdor-security-starter</module>
+        <module>kalimdor-dp-starter</module>
+        <module>kalimdor-crypt-starter</module>
+        <module>kalimdor-tenant-starter</module>
+        <module>kalimdor-web-starter</module>
+        <module>kalimdor-websocket-starter</module>
+        <module>kalimdor-mcp-starter</module>
+        <module>kalimdor-sms-starter</module>
+    </modules>
+
+</project>

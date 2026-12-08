@@ -1,0 +1,32 @@
+---
+description: Kalimdor 代码与设计文档同步约束。改动后端或两端代码时自动回写 kalimdor-design。
+alwaysApply: true
+---
+
+# 设计文档同步约束
+
+`kalimdor-design/current/` 是唯一事实源。改代码时必须自动维护它。
+
+完整流程见 Skill `update-design-docs`。
+
+## 改代码前
+
+| 改动路径 | 模块文档 |
+|---|---|
+| `kalimdor-modules/kalimdor-{system,auth,infra,sample,codegen}/**` | 同名 `{module}.md` |
+| `kalimdor-framework/**`、`kalimdor-starters/**`、`kalimdor-launcher/**` | `00-overview.md` |
+| `kalimdor-admin-ui/src/{api,views}/sample/**` | `sample.md` |
+| `kalimdor-admin-ui/src/{api,views}/system/**` | `system.md` |
+| `kalimdor-admin-ui/src/{api,views}/infra/**` | `infra.md` |
+| `kalimdor-miniapp/**` | `sample.md`（示例）或 `auth.md`（登录） |
+
+文档与代码冲突时以代码为准。
+
+## 改代码后
+
+1. DO `@TableName` / 字段 → 跑 `java scripts/tools/DdlExporter.java` 刷新 `current/sql/{module}.sql`（勿手改）+ §3
+2. Controller / 权限码 → §4 + §5
+3. 业务规则 / 状态 → §2.3 / §2.4
+4. 页面接入 → §5
+
+§8 追加 `CH-{YYYYMMDD}-{两位序号}`。非逻辑修复默认不同步。用户说「跳过文档」则跳过。

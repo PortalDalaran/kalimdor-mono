@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# 预渲染用的 SSR 产物，构建中间件
+dist-ssr/
+.DS_Store
+*.local
+
+# 本地截图与临时浏览器 profile，不入库
+.verify-shots/
+_*.png

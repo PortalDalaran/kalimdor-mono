@@ -1,0 +1,23 @@
+---
+description: Kalimdor 星光之地视觉。小程序令牌是色源；管理端 classic 壳；介绍站 H5 长页同色。
+globs: kalimdor-site/**/*.{vue,css,html},kalimdor-admin-ui/src/{layout,views,styles,store,components/ContentWrap}/**,kalimdor-miniapp/{theme,app.wxss,app.json}
+alwaysApply: false
+---
+
+# 界面视觉
+
+完整图见 [`kalimdor-design/current/ui-visual.md`](kalimdor-design/current/ui-visual.md)。
+
+品牌主题 **星光之地**。色只写在 `kalimdor-miniapp/theme/default.wxss`。
+
+## 管理端
+
+classic 壳：夜幕侧栏 `#12172A` 200px、白顶栏 50px、标签 35px、画布 `#F2F3F8`、白卡片无阴影圆角 4px。主色星辉 `#4A5FA8`。
+
+## 介绍站
+
+H5 长页：顶栏锚点。浅色是星雾首屏与正文，夜幕只用于代码块和页脚；深色整页夜幕。日 / 月开关切换。不要侧栏、不要标签页、不要套管理后台。
+
+## 不要
+
+Element `#409eff`、Ant `#001529`、嗨旅居森绿赭石、暗色黄铜地图。

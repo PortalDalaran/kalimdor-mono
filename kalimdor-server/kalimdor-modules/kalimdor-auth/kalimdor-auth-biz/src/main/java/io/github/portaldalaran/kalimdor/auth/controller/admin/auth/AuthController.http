@@ -1,0 +1,45 @@
+### 请求 /login 接口 => 成功
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+tenant-id: {{adminTenantId}}
+
+{
+  "username": "admin",
+  "password": "admin123",
+  "uuid": "3acd87a09a4f48fb9118333780e94883",
+  "code": "1024"
+}
+
+> {%
+    //### 提取响应体中的data.accessToken，赋值给变量accessToken
+    client.global.set("accessToken", response.body.data.accessToken);
+    client.global.set("refreshToken", response.body.data.refreshToken);
+    console.log("登录成功，已保存token信息：accessToken=" + response.body.data.accessToken + ", refreshToken=" + response.body.data.refreshToken);
+%}
+
+### 请求 /login 接口 => 成功（无验证码)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+tenant-id: {{adminTenantId}}
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+
+> {%
+    //### 提取响应体中的data.accessToken，赋值给变量accessToken
+    client.global.set("accessToken", response.body.data.accessToken);
+    client.global.set("refreshToken", response.body.data.refreshToken);
+    console.log("登录成功，已保存token信息：accessToken=" + response.body.data.accessToken + ", refreshToken=" + response.body.data.refreshToken);
+%}
+
+### 请求 /get-permission-info 接口 => 成功
+GET {{baseUrl}}/auth/get-permission-info
+Authorization: Bearer {{accessToken}}
+tenant-id: {{adminTenantId}}
+
+> {%
+    console.log("成功" + response.body);
+%}

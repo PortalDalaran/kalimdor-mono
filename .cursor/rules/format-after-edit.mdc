@@ -1,0 +1,26 @@
+---
+description: 创建或修改代码后必须对改动文件执行项目格式化，禁止留下未格式化代码
+alwaysApply: true
+---
+
+# 改完即格式化
+
+每次**创建或修改代码后**，在本轮结束前对改动文件执行格式化。
+
+只处理本次改动的文件，不要对整个 `src` 跑全量 lint。
+
+## 前端（`kalimdor-admin-ui`）
+
+```bash
+pnpm exec prettier --write <改动文件>
+pnpm exec stylelint --fix <改动的 .vue/.scss/.css/.less>
+pnpm exec eslint --fix --ext .js,.ts,.vue <改动的 .js/.ts/.vue>
+```
+
+## 后端 Java
+
+保持与邻近文件一致的缩进与 import 风格。
+
+## 失败时
+
+格式化或 lint 报错要当场修掉再结束。

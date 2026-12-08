@@ -1,0 +1,646 @@
+/*
+ * 星光之地。色值与小程序令牌一致：夜幕壳、星雾页、星辉交互、星金只作细线装饰。
+ * 浅色 = 白顶栏、星雾首屏与正文，夜幕只用于代码块和页脚；深色 = 整页夜幕，顶栏与卡片抬一层。
+ */
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+  --km-bg: #f2f3f8;
+  --km-bg-section: #e6e8f0;
+  --km-surface: #ffffff;
+  --km-divider: #d5d9e6;
+  --km-border: var(--km-divider);
+  --km-text: #1a1e2e;
+  --km-text-2: #5a6178;
+  --km-muted: var(--km-text-2);
+  --km-text-3: #8a91a8;
+  --km-primary: #4a5fa8;
+  --km-primary-dk: #343f78;
+  --km-primary-lt: #eef0f8;
+  --km-accent: #c4b07a;
+  --km-accent-dk: #8a7848;
+  --km-accent-lt: #f7f4ea;
+  --km-danger: #b54747;
+  --km-night: #12172a;
+  --km-night-lift: #1c2440;
+  --km-night-text: #a8b4d4;
+  --km-header-bg: #ffffff;
+  --km-header-fg: #1a1e2e;
+  --km-header-muted: #5a6178;
+  --km-header-line: #d5d9e6;
+  --km-header-active: #4a5fa8;
+  --km-hero-bg: #f2f3f8;
+  --km-hero-fg: #1a1e2e;
+  --km-hero-muted: #5a6178;
+  --km-hero-line: #d5d9e6;
+  --km-star: #4a5fa8;
+  --km-star-dim: rgb(74 95 168 / 42%);
+  --km-star-glow: rgb(74 95 168 / 14%);
+  --km-code-bg: #12172a;
+  --km-code-fg: #e8ebf5;
+  --km-code-line: transparent;
+  --km-footer-bg: #12172a;
+  --km-switch-track: #12172a;
+  --km-on-primary: #ffffff;
+  --km-radius: 8px;
+  --km-font: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --km-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Songti SC', 'SimSun', serif;
+  --km-mono: ui-monospace, 'SFMono-Regular', consolas, monospace;
+  --header-h: 56px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --km-bg: #12172a;
+  --km-bg-section: #181f38;
+  --km-surface: #1c2440;
+  --km-divider: #3a466e;
+  --km-border: var(--km-divider);
+  --km-text: #f2f4fb;
+  --km-text-2: #c5d0ee;
+  --km-muted: var(--km-text-2);
+  --km-text-3: #8b97b8;
+  --km-primary: #4a5fa8;
+  --km-primary-dk: #d5def4;
+  --km-primary-lt: rgb(74 95 168 / 28%);
+  --km-accent: #c4b07a;
+  --km-accent-dk: #e4d7b0;
+  --km-accent-lt: rgb(196 176 122 / 16%);
+  --km-danger: #d46a6a;
+  --km-night: #12172a;
+  --km-night-lift: #1c2440;
+  --km-night-text: #c5d0ee;
+  --km-header-bg: #1c2440;
+  --km-header-fg: #f2f4fb;
+  --km-header-muted: #c5d0ee;
+  --km-header-line: #3a466e;
+  --km-header-active: #f2f4fb;
+  --km-hero-bg: #0e1324;
+  --km-hero-fg: #f2f4fb;
+  --km-hero-muted: #c5d0ee;
+  --km-hero-line: rgb(168 180 212 / 40%);
+  --km-star: rgb(255 255 255 / 88%);
+  --km-star-dim: rgb(168 180 212 / 72%);
+  --km-star-glow: rgb(74 95 168 / 32%);
+  --km-code-bg: #0e1324;
+  --km-code-fg: #e8ebf5;
+  --km-code-line: #3a466e;
+  --km-footer-bg: #0e1324;
+  --km-switch-track: #0e1324;
+  --km-on-primary: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--km-bg);
+  color: var(--km-text);
+  font-family: var(--km-font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--km-primary);
+  color: var(--km-on-primary);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+code,
+.mono {
+  font-family: var(--km-mono);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.wrap {
+  width: min(1080px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--km-primary-dk);
+  font-family: var(--km-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.kicker::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--km-accent);
+  flex: none;
+}
+
+h2.display {
+  margin: 0 0 12px;
+  color: var(--km-text);
+  font-family: var(--km-display);
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  margin: 0 0 28px;
+  max-width: 36em;
+  color: var(--km-text-2);
+  font-size: 15px;
+}
+
+section.band {
+  padding: 72px 0 8px;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+section.band--mist {
+  background: var(--km-bg-section);
+}
+
+.card {
+  background: var(--km-surface);
+  border: 1px solid var(--km-divider);
+  border-radius: var(--km-radius);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--km-divider);
+  border-radius: var(--km-radius);
+  background: var(--km-surface);
+  font-size: 14px;
+  color: var(--km-primary-dk);
+}
+
+.btn--solid {
+  background: var(--km-primary);
+  border-color: var(--km-primary);
+  color: var(--km-on-primary);
+}
+
+.grid-3,
+.grid-2 {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cell {
+  padding: 20px 18px;
+}
+
+.cell h3 {
+  margin: 0 0 8px;
+  color: var(--km-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cell p {
+  margin: 0;
+  color: var(--km-text-2);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 800px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  section.band {
+    padding: 56px 0 8px;
+  }
+
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*
+ * 框架页「工程图纸」皮肤。整页只由这里接管：纸白底 + 极淡方格、墨色正文、
+ * 唯一彩色朱只做序号/剖面线/下划线。共用组件通过 --km-* 映射继承，不改组件本身。
+ */
+.page--frame {
+  --f-ink: #14161a;
+  --f-ink-2: #4a4e55;
+  --f-ink-3: #8b8f96;
+  --f-ink-4: #6b7078;
+  --f-paper: #f8f6f1;
+  --f-rule: #e3dfd6;
+  --f-rule-2: #c9c3b6;
+  --f-accent: #c1462f;
+  --f-num: Georgia, 'Times New Roman', 'Songti SC', serif;
+  --f-mono: ui-monospace, 'SFMono-Regular', consolas, 'Menlo', monospace;
+
+  min-height: 100vh;
+  background-color: var(--f-paper);
+  background-image:
+    linear-gradient(to right, rgb(20 22 26 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 22 26 / 4%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--f-ink);
+
+  --km-bg: var(--f-paper);
+  --km-bg-section: #f3f0e9;
+  --km-surface: var(--f-paper);
+  --km-divider: var(--f-rule-2);
+  --km-border: var(--f-rule-2);
+  --km-text: var(--f-ink);
+  --km-text-2: var(--f-ink-2);
+  --km-muted: var(--f-ink-2);
+  --km-text-3: var(--f-ink-3);
+  --km-primary: transparent;
+  --km-primary-dk: var(--f-ink);
+  --km-primary-lt: transparent;
+  --km-accent: var(--f-rule-2);
+  --km-accent-dk: var(--f-ink-3);
+  --km-accent-lt: transparent;
+  --km-header-bg: var(--f-paper);
+  --km-header-fg: var(--f-ink);
+  --km-header-muted: var(--f-ink-2);
+  --km-header-line: var(--f-rule-2);
+  --km-header-active: var(--f-ink);
+  --km-hero-bg: var(--f-paper);
+  --km-hero-fg: var(--f-ink);
+  --km-hero-muted: var(--f-ink-2);
+  --km-hero-line: var(--f-rule-2);
+  --km-code-bg: #f3f0e9;
+  --km-code-fg: var(--f-ink);
+  --km-code-line: var(--f-rule);
+  --km-footer-bg: var(--f-ink);
+  --km-night: var(--f-ink);
+  --km-night-text: #d6d3ca;
+  --km-switch-track: var(--f-ink);
+  --km-radius: 0px;
+  --km-font: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --km-display: var(--f-num);
+  --km-mono: var(--f-mono);
+}
+
+/* 图纸不做圆角：共用顶栏的胶囊与开关归零 */
+.page--frame .nav__switch,
+.page--frame .nav__switch a,
+.page--frame .theme-switch,
+.page--frame .theme-switch__track,
+.page--frame .nav__toggle,
+.page--frame .nav__links a {
+  border-radius: 0 !important;
+}
+
+/* 图纸页只留品牌与索引，不要品牌口号 */
+.page--frame .nav__slogan {
+  display: none !important;
+}
+
+/* 品牌：真 logo 打头，后接等宽大写名，去掉方标占位 */
+.page--frame .nav__logo {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 0 !important;
+  flex: none;
+}
+
+.page--frame .nav__brand {
+  gap: 9px;
+}
+
+.page--frame .nav__word {
+  font-family: var(--f-mono) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.26em !important;
+  text-transform: uppercase;
+}
+
+/* 页面切换：朱色填底，与正文的墨色形成唯一的彩色锚点 */
+.page--frame .nav__switch a {
+  border: 1px solid transparent;
+}
+
+/* 页面切换不抢朱色：当前页用墨字 + 细框 + 极淡底，朱色只留给章节 */
+.page--frame .nav__switch a.is-on {
+  background: color-mix(in srgb, var(--f-ink) 8%, transparent) !important;
+  border-color: var(--f-rule-2) !important;
+  color: var(--f-ink) !important;
+  font-weight: 700 !important;
+}
+
+/* 主题开关做成图纸件：一个方槽里并排日月，当前状态用朱色，不做滑块墨块 */
+.page--frame .theme-switch__track {
+  width: 46px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid var(--f-rule-2) !important;
+  border-radius: 0 !important;
+}
+
+.page--frame .theme-switch__thumb {
+  display: none !important;
+}
+
+.page--frame .theme-switch__icon {
+  top: 4px !important;
+  width: 11px !important;
+  height: 11px !important;
+  color: var(--f-ink-3) !important;
+  opacity: 0.55 !important;
+}
+
+.page--frame .theme-switch__sun {
+  left: 6px !important;
+}
+
+.page--frame .theme-switch__moon {
+  right: 6px !important;
+}
+
+/* 浅色：月牙为当前态；深色：太阳为当前态 */
+.page--frame .theme-switch__track:not(.is-on) .theme-switch__moon {
+  color: var(--f-accent) !important;
+  opacity: 1 !important;
+}
+
+.page--frame .theme-switch__track.is-on .theme-switch__sun {
+  color: var(--f-accent) !important;
+  opacity: 1 !important;
+}
+
+.page--frame .theme-switch__track.is-on .theme-switch__moon {
+  color: var(--f-ink-3) !important;
+  opacity: 0.55 !important;
+}
+
+/* 锚点选中：朱色下划线与朱色字，不用填充块 */
+.page--frame .nav__links a.is-on {
+  background: none;
+  color: var(--f-accent);
+  box-shadow: inset 0 -2px 0 var(--f-accent);
+}
+
+/* 图纸页顶栏顺序：品牌 / 章节索引 / 页面切换 / 主题 */
+@media (min-width: 721px) {
+  .page--frame .nav__brand {
+    order: 1;
+  }
+
+  .page--frame .nav__links {
+    order: 2;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .page--frame .nav__switch {
+    order: 3;
+    margin-left: 12px;
+  }
+
+  .page--frame .nav__tools {
+    order: 4;
+  }
+}
+
+/* 图纸纸张比默认 1080 宽一档，剖面图需要横向余量 */
+.page--frame .wrap {
+  width: min(1180px, calc(100% - 64px));
+}
+
+.page--frame main {
+  padding-bottom: 56px;
+}
+
+.page--frame ::selection {
+  background: var(--f-ink);
+  color: var(--f-paper);
+}
+
+/* 深色纸黑上 logo 偏暗，提亮一档，不加白牌（白牌在 24px 上像空白贴纸） */
+html[data-theme='dark'] .page--frame .nav__logo,
+html[data-theme='dark'] .page--frame .hero__logo {
+  filter: brightness(1.65) saturate(1.15);
+}
+
+/* 首屏品牌行：真 logo 当图钉，不再用朱色十字占位 */
+.page--frame .hero__id {
+  gap: 9px;
+}
+
+.page--frame .hero__logo {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* 页脚改成图纸的图签条：四格横排，细线分格，不做光晕 */
+.page--frame .foot {
+  margin-top: 64px;
+  padding: 0;
+  background: var(--f-ink);
+  color: #b8b3a8;
+}
+
+.page--frame .foot::before {
+  display: none;
+}
+
+.page--frame .foot .wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1.8fr 2fr;
+  width: min(1180px, calc(100% - 64px));
+}
+
+.page--frame .foot .wrap > p {
+  max-width: none;
+  margin: 0;
+  padding: 22px 22px 24px;
+  border-left: 1px solid rgb(255 255 255 / 14%);
+  color: #b8b3a8;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.page--frame .foot .wrap > p:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.page--frame .foot__word {
+  color: #f2efe7 !important;
+  font-family: var(--f-num) !important;
+  font-size: 15px !important;
+  letter-spacing: 0.2em !important;
+}
+
+/* 页脚是墨底，logo 需要一块纸色小牌才看得清 */
+.page--frame .foot__mark {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 3px !important;
+  background: #f3f0e8;
+}
+
+@media (max-width: 800px) {
+  .page--frame .foot .wrap {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+  }
+
+  .page--frame .foot .wrap > p {
+    padding: 12px 0;
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .page--frame .foot .wrap > p:first-child {
+    border-top: 0;
+  }
+}
+
+/* 窄屏顶栏：图纸页把品牌、页面切换、主题、菜单压进一行，避免撑出横向滚动 */
+@media (max-width: 720px) {
+  .page--frame .nav__bar {
+    gap: 8px;
+  }
+
+  .page--frame .nav__logo {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .page--frame .nav__word {
+    font-size: 15px !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .page--frame .nav__switch a {
+    padding: 2px 7px !important;
+    font-size: 11px !important;
+  }
+
+  .page--frame .nav__tools {
+    gap: 4px;
+    margin-left: 0;
+  }
+
+  .page--frame .theme-switch {
+    width: 40px !important;
+    height: 30px !important;
+  }
+
+  .page--frame .theme-switch__track {
+    width: 38px !important;
+    height: 18px !important;
+  }
+
+  .page--frame .theme-switch__icon {
+    top: 3px !important;
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .page--frame .theme-switch__sun {
+    left: 5px !important;
+  }
+
+  .page--frame .theme-switch__moon {
+    right: 5px !important;
+  }
+
+  .page--frame .nav__toggle {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+  }
+}
+
+html[data-theme='dark'] .page--frame {
+  --f-ink: #ece8df;
+  --f-ink-2: #b8b3a9;
+  --f-ink-3: #8d8980;
+  --f-ink-4: #a5a096;
+  --f-paper: #121316;
+  --f-rule: #26282d;
+  --f-rule-2: #3a3d44;
+  --f-accent: #d2593f;
+
+  background-color: var(--f-paper);
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px);
+
+  --km-bg: var(--f-paper);
+  --km-bg-section: #17191d;
+  --km-surface: var(--f-paper);
+  --km-text: var(--f-ink);
+  --km-text-2: var(--f-ink-2);
+  --km-text-3: var(--f-ink-3);
+  --km-header-bg: #16171b;
+  --km-header-line: var(--f-rule-2);
+  --km-footer-bg: #0d0e10;
+  --km-night: #0d0e10;
+  --km-switch-track: #0d0e10;
+}
+
+/* 深色下页脚回到夜幕，不能跟着 --f-ink 反成浅条 */
+html[data-theme='dark'] .page--frame .foot {
+  background: #0d0e10;
+  color: #9c968c;
+}
+
+@media (max-width: 800px) {
+  .page--frame .wrap {
+    width: calc(100% - 32px);
+  }
+}

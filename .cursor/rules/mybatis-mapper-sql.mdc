@@ -1,0 +1,12 @@
+---
+description: MyBatis Mapper 禁止注解 SQL，统一写 mapper.xml
+globs: kalimdor-server/**/*Mapper.java
+alwaysApply: false
+---
+
+# MyBatis Mapper SQL 规范
+
+Mapper 接口不得使用 `@Select` / `@Insert` / `@Update` / `@Delete` 及对应 Provider。
+
+- 常规 CRUD：`BaseMapperX`
+- 复杂 SQL：`src/main/resources/mapper/{模块}/XxxMapper.xml`

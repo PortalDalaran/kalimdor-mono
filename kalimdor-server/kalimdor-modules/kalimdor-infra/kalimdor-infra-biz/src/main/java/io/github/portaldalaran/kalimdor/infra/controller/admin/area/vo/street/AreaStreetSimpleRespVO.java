@@ -1,0 +1,128 @@
+package io.github.portaldalaran.kalimdor.infra.controller.admin.area.vo.street;
+
+import lombok.Data;
+import lombok.ToString;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ *
+ * 街道社区精简ResponseVO
+ *
+ * @author aohee@163.com
+ *
+ */
+@Data
+@ToString(callSuper = true)
+public class AreaStreetSimpleRespVO {
+
+
+    /**
+     * ID
+     *
+     */
+    private Long id;
+
+    /**
+     * 父ID
+     *
+     */
+    private Long parentId;
+
+    /**
+     * 简称
+     *
+     */
+    private String abbr;
+
+    /**
+     * 名称
+     *
+     */
+    private String name;
+
+    /**
+     * 编码
+     *
+     */
+    private String code;
+
+    /**
+     * 区号
+     *
+     */
+    private String zoneCode;
+
+    /**
+     * 统计用区划代码
+     *
+     */
+    private String statsCode;
+
+    /**
+     * 城乡分类代码
+     *
+     */
+    private String townCode;
+
+    /**
+     * 邮编
+     *
+     */
+    private String postcode;
+
+    /**
+     * 拼音
+     *
+     */
+    private String spell;
+
+    /**
+     * 首字母
+     *
+     */
+    private String initial;
+
+    /**
+     * 简拼
+     *
+     */
+    private String logogram;
+
+    /**
+     * 英文
+     *
+     */
+    private String englishName;
+
+    /**
+     * 纬度
+     *
+     */
+    private BigDecimal latitude;
+
+    /**
+     * 经度
+     *
+     */
+    private BigDecimal longitude;
+
+    /**
+     * 包含子集
+     *
+     */
+    private Boolean hasChild;
+
+    /**
+     * 等级
+     *
+     */
+    private Long deep;
+
+    /**
+     * 创建时间
+     *
+     */
+    private LocalDateTime createTime;
+}

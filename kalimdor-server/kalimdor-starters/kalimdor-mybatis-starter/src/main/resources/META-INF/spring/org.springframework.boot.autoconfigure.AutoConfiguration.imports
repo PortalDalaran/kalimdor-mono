@@ -1,0 +1,2 @@
+io.github.portaldalaran.kalimdor.framework.orm.mybatis.config.MybatisAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.orm.datasource.config.DataSourceAutoConfiguration

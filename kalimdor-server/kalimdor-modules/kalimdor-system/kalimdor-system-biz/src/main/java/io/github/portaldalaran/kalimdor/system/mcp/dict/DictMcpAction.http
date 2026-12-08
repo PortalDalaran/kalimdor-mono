@@ -1,0 +1,269 @@
+### ============================================================================
+### DictMcpAction —— MCP 工具测试示例（重点覆盖 system_dict_save）
+###
+### 入口约定（详见 design/McpService.md）：
+###   - URL  ：POST {KALIMDOR_BASE}/mcp-api/endpoint/{module}
+###   - module：来自 @McpModule("system") → 路径段为 "system"
+###   - Token：必须是 MCP 类型令牌（OAuth2 客户端 additional_information.mcpClient=true）
+###          ；MCP 令牌已绑定 mcpTenantId，无需再在 header 里传 tenant-id
+###   - 权限 ：system_dict_save 需要同时持有 system:dict:create + system:dict:update
+###
+### 变量配置（也可放到 http-client.env.json）：
+###   @mcpUrl    = http://localhost:21011/mcp-api/endpoint/system
+###   @mcpToken  = <在管理后台「访问令牌 / MCP 令牌」复制的 access_token>
+### ============================================================================
+
+@mcpUrl   = http://localhost:21011/mcp-api/endpoint/system
+@mcpToken = REPLACE_WITH_MCP_ACCESS_TOKEN
+
+
+### --------------------------------------------------------------------------
+### 0. initialize —— MCP 握手（首次连接时由客户端发送，本地手测用一次即可）
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {}
+}
+
+
+### --------------------------------------------------------------------------
+### 1. tools/list —— 列出 system 模块工具，确认 system_dict_save 已注册
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+
+
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_type_find",
+    "arguments": {
+      "name": "common_status"
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 2. tools/call system_dict_save —— 场景 A：全新类型 + 全新数据
+###    预期 result.structuredContent:
+###      { "dictType":   {"id":..., "type":"mcp_test_order_status", "action":"created"},
+###        "dictDataList":[
+###          {"value":"1","id":...,"action":"created"},
+###          {"value":"2","id":...,"action":"created"},
+###          {"value":"3","id":...,"action":"created"}
+###        ]
+###      }
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "MCP测试-订单状态",
+        "type": "mcp_test_order_status",
+        "status": 0,
+        "remark": "由 MCP 工具批量创建的测试字典"
+      },
+      "dictDataList": [
+        { "label": "待付款", "value": "1", "sort": 1, "status": 0, "colorType": "warning" },
+        { "label": "已付款", "value": "2", "sort": 2, "status": 0, "colorType": "primary" },
+        { "label": "已完成", "value": "3", "sort": 3, "status": 0, "colorType": "success" }
+      ]
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 3. tools/call system_dict_save —— 场景 B：类型已存在 + 数据 upsert 混合
+###    使用与上一条相同的 type=mcp_test_order_status，期望：
+###      - dictType.action = "updated"（按 type 命中已有记录，name/remark 被更新）
+###      - value="1" 的数据存在 → "updated"（label/colorType 被更新）
+###      - value="4" 是新值      → "created"
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "MCP测试-订单状态(已更名)",
+        "type": "mcp_test_order_status",
+        "status": 0,
+        "remark": "二次保存，验证按 type 命中后做更新"
+      },
+      "dictDataList": [
+        { "label": "待付款(更新颜色)", "value": "1", "sort": 1, "status": 0, "colorType": "danger" },
+        { "label": "已发货",          "value": "4", "sort": 4, "status": 0, "colorType": "info"   }
+      ]
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 4. tools/call system_dict_save —— 场景 C：只更新字典类型，省略 dictDataList
+###    预期 result.structuredContent.dictDataList = []，仅 dictType 被 update（status→1）
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "MCP测试-订单状态(已更名)",
+        "type": "mcp_test_order_status",
+        "status": 1,
+        "remark": "停用该字典类型"
+      }
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 5. tools/call system_dict_save —— 场景 D：数据项里乱填 dictType，服务端强制对齐
+###    第 1 项故意写错 dictType=wrong_xxx，第 2 项不写 dictType；
+###    都应当被对齐到外层 type=mcp_test_refund_reason
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "MCP测试-退款原因",
+        "type": "mcp_test_refund_reason",
+        "status": 0
+      },
+      "dictDataList": [
+        { "dictType": "wrong_xxx_should_be_overridden",
+          "label": "买错了", "value": "1", "sort": 1, "status": 0 },
+        { "label": "质量问题", "value": "2", "sort": 2, "status": 0 }
+      ]
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 6. tools/call system_dict_save —— 场景 E：校验失败（缺必填 type 字段）
+###    预期返回 JSON-RPC error：service_exception，且整批事务回滚
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "缺 type 字段的非法请求",
+        "status": 0
+      },
+      "dictDataList": []
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 7. tools/call system_dict_save —— 场景 F：事务回滚验证
+###    第 2 项与第 1 项同 value="1"（同字典 type 下 value 必须唯一）
+###    服务端 validateDictDataValueUnique 会抛业务异常，整批回滚：
+###      字典类型 mcp_test_tx_rollback 不会落库，第 1 条 data 也不会落库
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_save",
+    "arguments": {
+      "dictType": {
+        "name": "MCP测试-事务回滚",
+        "type": "mcp_test_tx_rollback",
+        "status": 0
+      },
+      "dictDataList": [
+        { "label": "首条",   "value": "1", "sort": 1, "status": 0 },
+        { "label": "重复值", "value": "1", "sort": 2, "status": 0 }
+      ]
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 8. 回归验证 —— 用只读工具读取场景 B 留下的数据，确认 upsert 持久化生效
+###    预期返回包含 value=1（更新过的颜色）+ value=2 / 3 / 4
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 16,
+  "method": "tools/call",
+  "params": {
+    "name": "system_dict_data_list",
+    "arguments": {
+      "dictType": "mcp_test_order_status"
+    }
+  }
+}

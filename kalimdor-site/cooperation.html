@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kalimdor 商务合作 · 现有系统升级，让数字资产进入AI时代</title>
+    <meta
+      name="description"
+      content="承接旧系统整体替换：盘清、对齐、重建与演练、一次切换四步走完。换上 JDK 25 + Spring Boot 3.5 与 Vue 3 的管理端、小程序与 Agent 入口，按阶段结算，源码与文档随阶段交付。"
+    />
+    <meta
+      name="keywords"
+      content="旧系统翻新,系统重构,整体替换,老系统升级,遗留系统改造,Spring Boot 3.5,JDK 25,Vue 3,数据迁移,等保,国产化数据库替换"
+    />
+    <meta name="author" content="重庆晓创数字科技有限公司" />
+    <link rel="alternate" hreflang="zh-CN" href="./cooperation.html" />
+    <link rel="alternate" hreflang="en" href="./en/cooperation.html" />
+    <link rel="alternate" hreflang="x-default" href="./cooperation.html" />
+
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191510" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kalimdor" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Kalimdor 商务合作 · 旧系统整体替换" />
+    <meta
+      property="og:description"
+      content="现有系统升级，让数字资产进入AI时代：后端、管理端、小程序与对外接口整套换，数据先演练再切换，按阶段结算。"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kalimdor 商务合作 · 旧系统整体替换" />
+    <meta
+      name="twitter:description"
+      content="现有系统升级，让数字资产进入AI时代：整套替换、双轨对账、一次切换，源码与文档随阶段交付。"
+    />
+    <!-- 正式域名确定后补 <link rel="canonical"> 与 og:url、sitemap.xml；OG 大图待补 -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Kalimdor 旧系统整体替换",
+        "inLanguage": "zh-CN",
+        "description": "承接旧系统整体替换：盘清功能与数据表、字段对齐、整体重建与迁移演练、一次切换上线。换上 JDK 25 + Spring Boot 3.5 与 Vue 3 的管理端、小程序与 Agent 入口。",
+        "provider": {
+          "@type": "Organization",
+          "name": "重庆晓创数字科技有限公司",
+          "email": "xodhe@163.com"
+        },
+        "areaServed": "CN",
+        "serviceType": "旧系统整体替换"
+      }
+    </script>
+    <script>
+      ;(function () {
+        var key = 'kalimdor-site-theme'
+        // 商务合作页是纸面说明，默认浅色；只有用户手动切过才跟随 localStorage
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem(key)
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <!-- 构建期由 scripts/prerender.mjs 把整页正文渲染进 #app，脚本再接管交互 -->
+    <div id="app"></div>
+    <script type="module" src="/src/cooperation.ts"></script>
+  </body>
+</html>

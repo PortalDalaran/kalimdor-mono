@@ -1,0 +1,12 @@
+---
+description: 任务结束后必须关掉本次启动的 Node/Java/Maven 等子进程，禁止残留
+alwaysApply: true
+---
+
+# 用完即关进程
+
+Agent 启动的进程**用完必须关掉**。包括 Node（pnpm/vite）、Java（`mvn spring-boot:run` / `java -jar`）。
+
+- 冒烟结束后本轮结束前关掉
+- 不要无差别 `taskkill /IM node.exe` / `java.exe`
+- `java -jar` 用 `-Dloader.home=...` 从仓库根启动，禁止 `cd` 进 `target`

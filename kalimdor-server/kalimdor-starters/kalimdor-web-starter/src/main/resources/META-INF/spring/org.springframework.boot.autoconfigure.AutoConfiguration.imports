@@ -1,0 +1,5 @@
+io.github.portaldalaran.kalimdor.framework.web.jackson.config.KalimdorJacksonAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.web.xss.config.XssAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.web.base.config.WebAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.web.base.config.KalimdorValidatorAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.web.encrypt.config.ApiEncryptAutoConfiguration

@@ -1,0 +1,7 @@
+### 请求 /login-log page接口 => 成功
+GET {{baseUrl}}/auth/login-log/page
+Authorization: Bearer {{accessToken}}
+tenant-id: {{adminTenantId}}
+Content-Type: application/json
+
+username = admin1

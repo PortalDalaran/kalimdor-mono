@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.portaldalaran</groupId>
+        <artifactId>kalimdor</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>kalimdor-modules</artifactId>
+    <packaging>pom</packaging>
+    <name>${project.artifactId}</name>
+    <description>业务模块层：认证、系统、基础设施、金样例、代码生成</description>
+
+    <modules>
+        <module>kalimdor-system</module>
+        <module>kalimdor-auth</module>
+        <module>kalimdor-infra</module>
+        <module>kalimdor-sample</module>
+        <module>kalimdor-codegen</module>
+    </modules>
+
+</project>

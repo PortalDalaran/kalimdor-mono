@@ -1,0 +1,6 @@
+# Kalimdor 介绍站：两个静态页都可抓取
+User-agent: *
+Allow: /
+
+# 正式域名确定后在此补 Sitemap 行，例如
+# Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,7 @@
+@import './theme/default.wxss';
+
+page {
+  background: var(--km-bg, #f2f3f8);
+  color: var(--km-text, #1a1e2e);
+  font-size: 28rpx;
+}

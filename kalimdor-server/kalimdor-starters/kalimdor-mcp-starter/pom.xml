@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>io.github.portaldalaran</groupId>
+        <artifactId>kalimdor-starters</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>kalimdor-mcp-starter</artifactId>
+    <packaging>jar</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>
+        MCP（Model Context Protocol）Server 协议、注册、安全、审计层，
+        各业务模块通过 @McpModule + @McpMapping 暴露各自的工具，
+        starter 不依赖任何业务模块，仅提供框架能力。
+    </description>
+
+    <dependencies>
+        <!-- 框架核心：LoginUser、UserTypeEnum、OperateLogCommonApi、AuthenticationHolder -->
+        <dependency>
+            <groupId>io.github.portaldalaran</groupId>
+            <artifactId>kalimdor-core</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <!-- Web 基础：ServletUtils、JsonUtils 等 -->
+        <dependency>
+            <groupId>io.github.portaldalaran</groupId>
+            <artifactId>kalimdor-web-starter</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <!-- Security：复用 SecurityFrameworkService、AuthorizeRequestsCustomizer -->
+        <dependency>
+            <groupId>io.github.portaldalaran</groupId>
+            <artifactId>kalimdor-security-starter</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <!-- Redis：限流跨节点共享；无 Redis 时退回内存 -->
+        <dependency>
+            <groupId>io.github.portaldalaran</groupId>
+            <artifactId>kalimdor-redis-starter</artifactId>
+            <version>${revision}</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- TTL：线程池间传递 SecurityContextHolder / TenantContextHolder -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>transmittable-thread-local</artifactId>
+        </dependency>
+
+        <!-- Caffeine：tools/list 权限可见性缓存 -->
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+
+        <!-- Spring Boot 自动配置 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

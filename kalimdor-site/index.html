@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kalimdor-Mono · AI 协同开发脚手架（一个仓库，三端竖切）</title>
+    <meta
+      name="description"
+      content="Agent 时代的全栈业务脚手架：JDK 25 + Spring Boot 3.5、Vue 3、原生小程序三端竖切于一仓；金样例定写法，代码生成器出骨架，写完跑 scripts/verify 验收。"
+    />
+    <meta
+      name="keywords"
+      content="Kalimdor-Mono,AI 协同开发脚手架,代码生成器,SCDD,三端竖切,Vibe Coding,Spring Boot 3.5,脚手架"
+    />
+    <meta name="author" content="重庆晓创数字科技有限公司" />
+    <link rel="alternate" hreflang="zh-CN" href="./index.html" />
+    <link rel="alternate" hreflang="en" href="./en/index.html" />
+    <link rel="alternate" hreflang="x-default" href="./index.html" />
+
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191510" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kalimdor" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Kalimdor-Mono · AI 协同开发脚手架" />
+    <meta
+      property="og:description"
+      content="一个仓库、三端竖切：从拉下代码到写出第一个业务五步走完，新实体由代码生成器出骨架，写完跑验收脚本。"
+    />
+    <meta property="og:image" content="./og-scaffold.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kalimdor-Mono · Agent 时代的代码底座" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kalimdor-Mono · AI 协同开发脚手架" />
+    <meta
+      name="twitter:description"
+      content="一个仓库、三端竖切：五步走完第一个业务，新实体由代码生成器出骨架，写完跑验收脚本。"
+    />
+    <meta name="twitter:image" content="./og-scaffold.png" />
+    <!-- 正式域名确定后补 <link rel="canonical"> 与 og:url、sitemap.xml -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Kalimdor-Mono",
+        "alternateName": "AI 协同开发脚手架",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Full-stack scaffolding",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "JDK 25 + Spring Boot 3.5、Vue 3、原生小程序三端竖切在同一个仓库的全栈业务脚手架：金样例定写法，代码生成器出骨架，scripts/verify 判完成，SCDD 闭环管理方案到代码的同步。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "license": "https://opensource.org/licenses/MIT",
+        "publisher": {
+          "@type": "Organization",
+          "name": "重庆晓创数字科技有限公司",
+          "email": "xodhe@163.com"
+        }
+      }
+    </script>
+    <script>
+      ;(function () {
+        var key = 'kalimdor-site-theme'
+        // 脚手架页是纸面皮肤，默认浅色；只有用户手动切过才跟随 localStorage
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem(key)
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <!-- 构建期由 scripts/prerender.mjs 把整页正文渲染进 #app，脚本再接管交互 -->
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

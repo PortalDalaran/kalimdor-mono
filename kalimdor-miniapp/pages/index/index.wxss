@@ -1,0 +1,12 @@
+.page { padding: 48rpx 32rpx; }
+.hero { margin-bottom: 48rpx; }
+.brand { display: block; font-size: 48rpx; font-weight: 700; color: var(--km-primary); }
+.tagline { display: block; margin-top: 12rpx; color: var(--km-muted); font-size: 26rpx; }
+.card {
+  background: var(--km-surface);
+  border: 1rpx solid var(--km-border);
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+.card-title { display: block; font-size: 32rpx; font-weight: 600; }
+.card-desc { display: block; margin-top: 8rpx; color: var(--km-muted); font-size: 24rpx; }

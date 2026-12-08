@@ -1,0 +1,3 @@
+io.github.portaldalaran.kalimdor.framework.core.config.DictAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.core.config.OperateLogConfiguration
+io.github.portaldalaran.kalimdor.framework.core.config.CoreAutoConfiguration

@@ -1,0 +1,172 @@
+### ============================================================================
+### NotifyMessageMcpAction —— 站内信 MCP 工具测试示例
+###
+### 入口约定：
+###   POST {KALIMDOR_BASE}/mcp-api/endpoint/system
+###   Authorization: Bearer <MCP access_token>
+###
+### 设计说明：
+###   - 操作主体从 MCP 令牌中解析（AuthenticationHolder.getLoginUserId()），
+###     userType 硬编码为 UserTypeEnum.ADMIN，仅操作"管理后台站内信"。
+###   - 因此所有工具的 arguments 不再需要 userId / userType；read_all 甚至无任何入参。
+###   - 前置条件：MCP 令牌的 LoginUser 必须能解析为真实的 system_users.id；
+###     否则查询不到任何数据。
+### ============================================================================
+
+@mcpUrl   = http://localhost:21011/mcp-api/endpoint/system
+@mcpToken = REPLACE_WITH_MCP_ACCESS_TOKEN
+
+
+### --------------------------------------------------------------------------
+### 1. tools/list —— 列出 system 模块工具，确认站内信 MCP 工具已注册
+###    预期能看到：system_notify_message_my_page / _unread_list / _read / _read_all
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+
+
+### --------------------------------------------------------------------------
+### 2. system_notify_message_unread_list —— 取最新未读（默认 10 条）
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_unread_list",
+    "arguments": {}
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 3. system_notify_message_unread_list —— 指定 size 取最近未读
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_unread_list",
+    "arguments": {
+      "size": 5
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 4. system_notify_message_my_page —— 分页查询当前登录用户全部站内信
+###    入参全部可选，省略时使用 PageParam 默认值（pageNo=1, pageSize=10）。
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_my_page",
+    "arguments": {
+      "pageNo": 1,
+      "pageSize": 10
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 5. system_notify_message_my_page —— 只看未读，pageSize 放大到 20
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_my_page",
+    "arguments": {
+      "readStatus": false,
+      "pageNo": 1,
+      "pageSize": 20
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 6. system_notify_message_read —— 把指定 ids 标记为已读
+###    ids 列表请改成上一步实际返回的几条未读消息 id。
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 20,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_read",
+    "arguments": {
+      "ids": [1001, 1002, 1003]
+    }
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 7. system_notify_message_read_all —— 一键全部标记已读（无任何入参）
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 21,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_read_all",
+    "arguments": {}
+  }
+}
+
+
+### --------------------------------------------------------------------------
+### 8. 回归验证 —— 标记完成后再取一次未读列表，预期返回空数组
+### --------------------------------------------------------------------------
+POST {{mcpUrl}}
+Content-Type: application/json
+Authorization: Bearer {{mcpToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 22,
+  "method": "tools/call",
+  "params": {
+    "name": "system_notify_message_unread_list",
+    "arguments": {}
+  }
+}

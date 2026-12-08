@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Kalimdor-Mono 是一个仓库、三端竖切的脚手架：加一个实体照 sample_item 抄一遍，codegen 出骨架，scripts/verify.ps1 判完成。"
+    />
+    <meta property="og:title" content="Kalimdor-Mono · 一个仓库，三端竖切" />
+    <meta property="og:description" content="托举代码质量，与Agent一起管理数字化世界" />
+    <meta property="og:type" content="website" />
+    <title>Kalimdor-Mono · 一个仓库，三端竖切</title>
+    <script>
+      ;(function () {
+        var key = 'kalimdor-site-theme'
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem(key)
+          if (stored === 'light' || stored === 'dark') theme = stored
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark'
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/mono.ts"></script>
+  </body>
+</html>

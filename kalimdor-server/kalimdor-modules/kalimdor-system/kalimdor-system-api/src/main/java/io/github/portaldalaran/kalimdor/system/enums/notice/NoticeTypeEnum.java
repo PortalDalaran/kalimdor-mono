@@ -1,0 +1,68 @@
+package io.github.portaldalaran.kalimdor.system.enums.notice;
+
+import io.github.portaldalaran.kalimdor.framework.core.pojo.BaseEnum;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.util.Arrays;
+
+/**
+ * 通知类型枚举
+ *
+ * @author aohee@163.com
+ */
+@Getter
+@AllArgsConstructor
+public enum NoticeTypeEnum implements BaseEnum<Integer, String> {
+
+    /**
+     * 通知
+     */
+    NOTICE(1, "通知"),
+
+    /**
+     * 公告
+     */
+    ANNOUNCEMENT(2, "公告"),
+    ;
+
+    /**
+     * 类型编码
+     */
+    private final Integer code;
+
+    /**
+     * 类型描述
+     */
+    private final String desc;
+
+    @Override
+    public Integer code() {
+        return this.code;
+    }
+
+    @Override
+    public String desc() {
+        return this.desc;
+    }
+
+    @Override
+    public String getName() {
+        return name();
+    }
+
+    @Override
+    public Integer[] array() {
+        return Arrays.stream(values())
+                .mapToInt(NoticeTypeEnum::code)
+                .boxed()
+                .toArray(Integer[]::new);
+    }
+
+    public static NoticeTypeEnum valueOf(Integer value) {
+        return Arrays.stream(values())
+                .filter(e -> e.code().equals(value))
+                .findFirst()
+                .orElse(null);
+    }
+}

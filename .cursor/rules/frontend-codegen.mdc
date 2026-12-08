@@ -1,0 +1,15 @@
+---
+description: 生成前端代码必须符合 admin-ui 现有规范，禁止另起一套写法
+globs: "kalimdor-admin-ui/**/*.{vue,ts,tsx,scss}"
+alwaysApply: false
+---
+
+# 前端代码生成规范
+
+生成前对照 `src/views/sample/item` 与 `src/api/sample/item`。
+
+- Vue 3 `<script setup lang="ts">` + `defineOptions({ name })`
+- 页面：`views/模块/功能/{index,功能Form}.vue`
+- API：`api/模块/功能/index.ts`，用 `@/config/axios` 的 `request`，并导出 `entity`
+- 权限：`v-hasPermi`；字典：`getDictOptions` / `DICT_TYPE`
+- 优先 UnoCSS；颜色用 CSS 变量

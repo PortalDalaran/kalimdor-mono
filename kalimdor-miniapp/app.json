@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/sample/list/index",
+    "pages/sample/detail/index",
+    "pages/mine/index",
+    "pages/auth/login/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "Kalimdor",
+    "navigationBarBackgroundColor": "#12172A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F2F3F8"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#5A6178",
+    "selectedColor": "#4A5FA8",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/sample/list/index", "text": "示例" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

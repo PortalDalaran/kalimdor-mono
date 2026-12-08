@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.github.portaldalaran.kalimdor.sample.dal.mysql.member.MemberMapper">
+
+    <update id="clearDeletedPhone">
+        UPDATE member_info
+        SET phone = NULL
+        WHERE deleted = 1
+          AND (phone = #{cipherPhone} OR phone = #{plainPhone})
+    </update>
+
+    <update id="clearDeletedOpenid">
+        UPDATE member_info
+        SET wx_openid = NULL, wx_unionid = NULL
+        WHERE deleted = 1
+          AND wx_openid = #{wxOpenid}
+    </update>
+
+</mapper>

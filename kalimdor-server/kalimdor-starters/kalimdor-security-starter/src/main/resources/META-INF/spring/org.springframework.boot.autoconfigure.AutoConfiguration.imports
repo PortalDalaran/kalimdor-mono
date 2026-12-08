@@ -1,0 +1,2 @@
+io.github.portaldalaran.kalimdor.framework.security.config.KalimdorSecurityAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.security.config.KalimdorWebSecurityConfigurerAdapter

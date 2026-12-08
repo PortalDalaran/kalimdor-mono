@@ -1,0 +1,24 @@
+# Kalimdor monorepo
+.idea/
+*.iml
+.DS_Store
+*.log
+node_modules/
+miniprogram_npm/
+dist/
+dist-*/
+target/
+.flattened-pom.xml
+.env
+.env.local
+.env.*.local
+*.class
+.vscode/
+
+# 本地工具产物（不入库）
+.workbuddy/
+.gitdiag.txt
+.screenshots/
+
+# 生产配置不入库。本地演示用 application-local.yaml，口令与 docker-compose.yml 一致。
+application-prod.yaml

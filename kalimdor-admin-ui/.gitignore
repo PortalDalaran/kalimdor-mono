@@ -1,0 +1,13 @@
+node_modules
+node_modules.prev-vitest
+coverage
+.DS_Store
+dist
+dist-ssr
+/dist*
+pnpm-debug
+auto-*.d.ts
+.idea
+.history
+*.code-workspace
+/.claude*

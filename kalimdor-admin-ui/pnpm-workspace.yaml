@@ -1,0 +1,16 @@
+allowBuilds:
+  '@carbon/icons': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  core-js: true
+  core-js-pure: true
+  es5-ext: true
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - vxe-table@4.24.4
+  - '@vitest/coverage-v8@5.1.2'
+  - '@vitest/mocker@5.1.2'
+  - '@vitest/spy@5.1.2'
+  - vitest@5.1.2
+  - '@types/node@22.20.7'

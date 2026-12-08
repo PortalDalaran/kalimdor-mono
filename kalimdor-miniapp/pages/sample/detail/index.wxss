@@ -1,0 +1,5 @@
+.page { padding: 32rpx; }
+.muted { color: var(--km-muted); text-align: center; padding: 48rpx 0; }
+.title { display: block; font-size: 36rpx; font-weight: 700; }
+.summary { display: block; margin-top: 16rpx; color: var(--km-muted); }
+.content { display: block; margin-top: 32rpx; line-height: 1.7; }

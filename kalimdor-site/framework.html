@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kalimdor 管理后台脚手架 · JDK 25 / Spring Boot 3.5</title>
+    <meta
+      name="description"
+      content="Kalimdor 管理后台技术说明：五层分层、三个支撑点、九组基础功能。内置 RBAC 与数据权限、多租户、审计、文件、短信与 9 个 MCP 工具，JDK 25 + Spring Boot 3.5，MIT 许可。"
+    />
+    <meta
+      name="keywords"
+      content="Kalimdor,管理后台脚手架,Spring Boot 3.5,JDK 25,Vue 3,Element Plus,RBAC,多租户,MCP,后台管理系统"
+    />
+    <meta name="author" content="重庆晓创数字科技有限公司" />
+    <link rel="alternate" hreflang="zh-CN" href="./framework.html" />
+    <link rel="alternate" hreflang="en" href="./en/framework.html" />
+    <link rel="alternate" hreflang="x-default" href="./framework.html" />
+
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191510" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kalimdor" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Kalimdor 管理后台 · JDK 25 / Spring Boot 3.5 多模块脚手架" />
+    <meta
+      property="og:description"
+      content="五层分层、三个支撑点、九组基础功能：登录、权限、租户、审计、文件、短信，最常返工的那几件事已经在仓库里跑着。"
+    />
+    <meta property="og:image" content="./og-framework.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kalimdor 管理后台 · 技术说明" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kalimdor 管理后台 · 多模块脚手架" />
+    <meta
+      name="twitter:description"
+      content="五层分层、三个支撑点、九组基础功能：权限、租户、审计、文件、短信已在仓库里跑着。"
+    />
+    <meta name="twitter:image" content="./og-framework.png" />
+    <!-- 正式域名确定后补 <link rel="canonical"> 与 og:url、sitemap.xml -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Kalimdor 管理后台 · 技术说明",
+        "inLanguage": "zh-CN",
+        "description": "Kalimdor 管理后台的五层分层、三个支撑点、九组基础功能与边界：RBAC 与数据权限、多租户、对象存储、短信、第三方登录、9 个 MCP 工具。",
+        "about": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Kalimdor",
+            "applicationCategory": "DeveloperApplication"
+          },
+          { "@type": "Thing", "name": "Spring Boot 3.5" },
+          { "@type": "Thing", "name": "JDK 25" }
+        ],
+        "author": { "@type": "Organization", "name": "重庆晓创数字科技有限公司" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "重庆晓创数字科技有限公司",
+          "email": "xodhe@163.com"
+        }
+      }
+    </script>
+    <script>
+      ;(function () {
+        var key = 'kalimdor-site-theme'
+        // 框架页是纸面图纸，默认浅色；只有用户手动切过才跟随 localStorage
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem(key)
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <!-- 构建期由 scripts/prerender.mjs 把整页正文渲染进 #app，脚本再接管交互 -->
+    <div id="app"></div>
+    <script type="module" src="/src/framework.ts"></script>
+  </body>
+</html>

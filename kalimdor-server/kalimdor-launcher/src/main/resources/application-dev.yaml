@@ -1,0 +1,227 @@
+server:
+  port: 10101
+
+--- #################### 数据库相关配置 ####################
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.quartz.QuartzAutoConfiguration # 默认 local 环境，不开启 Quartz 的自动配置
+  # 数据源配置项
+  datasource:
+    druid: # Druid 【监控】相关的全局配置
+      web-stat-filter:
+        enabled: true
+      stat-view-servlet:
+        enabled: true
+        allow: # 设置白名单，不填则允许所有访问
+        url-pattern: /druid/*
+        login-username: # 控制台管理用户名和密码
+        login-password:
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true # 慢 SQL 记录
+          slow-sql-millis: 100
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
+    dynamic: # 多数据源配置
+      druid: # Druid 【连接池】相关的全局配置
+        initial-size: 1 # 初始连接数
+        min-idle: 1 # 最小连接池数量
+        max-active: 20 # 最大连接池数量
+        max-wait: 600000 # 配置获取连接等待超时的时间，单位：毫秒
+        time-between-eviction-runs-millis: 60000 # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位：毫秒
+        min-evictable-idle-time-millis: 300000 # 配置一个连接在池中最小生存的时间，单位：毫秒
+        max-evictable-idle-time-millis: 900000 # 配置一个连接在池中最大生存的时间，单位：毫秒
+        validation-query: SELECT 1 FROM DUAL # 配置检测连接是否有效
+        test-while-idle: true
+        test-on-borrow: false
+        test-on-return: false
+      primary: master
+      datasource:
+        master:
+          url: jdbc:mysql://localhost:8106/kalimdor?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: kalimdor
+
+
+  # Redis 配置。Redisson 默认的配置足够使用，一般不需要进行调优
+  data:
+    redis:
+      host: localhost # 地址
+      port: 8100 # 端口
+      database: 1 # 数据库索引
+      # 与 docker-compose.yml 一致：无密码。不要写成空字符串。
+      redisson:
+        # 单节点配置
+        singleServerConfig:
+          # 连接空闲超时，单位：毫秒
+          idleConnectionTimeout: 10000
+          # 连接超时，单位：毫秒
+          connectTimeout: 10000
+          # 命令等待超时，单位：毫秒
+          timeout: 10000
+          # 命令失败重试次数,如果尝试达到 retryAttempts（命令失败重试次数） 仍然不能将命令发送至某个指定的节点时，将抛出错误。
+          # 如果尝试在此限制之内发送成功，则开始启用 timeout（命令等待超时） 计时。
+          retryAttempts: 3
+          # 命令重试发送时间间隔，单位：毫秒
+          retryInterval: 1500
+          # 密码 如果为空，必须将该行注释掉
+          # password: ${spring.data.redis.password}
+          # 客户端名称
+          clientName: null
+          # 单个连接最大订阅数量
+          subscriptionsPerConnection: 5
+          # 节点地址
+          address: redis://${spring.data.redis.host}:${spring.data.redis.port}
+          # 发布和订阅连接的最小空闲连接数
+          subscriptionConnectionMinimumIdleSize: 1
+          # 发布和订阅连接池大小
+          subscriptionConnectionPoolSize: 50
+          # 最小空闲连接数
+          connectionMinimumIdleSize: 32
+          # 连接池大小
+          connectionPoolSize: 64
+          # 数据库编号
+          database: 8
+          # DNS监测时间间隔，单位：毫秒
+          dnsMonitoringInterval: 5000
+          # 线程池数量,默认值: 当前处理核数量 * 2
+          #threads: 0
+          # Netty线程池数量,默认值: 当前处理核数量 * 2
+          #nettyThreads: 0
+          # 编码
+        #codec: !<org.redisson.codec.JsonJacksonCodec> { }
+        # 传输模式
+        transportMode: "NIO"
+
+--- #################### 定时任务相关配置 ####################
+
+# Quartz 配置项，对应 QuartzProperties 配置类
+spring:
+  quartz:
+    auto-startup: true # 本地开发环境，尽量不要开启 Job
+    scheduler-name: schedulerName # Scheduler 名字。默认为 schedulerName
+    job-store-type: jdbc # Job 存储器类型。默认为 memory 表示内存，可选 jdbc 使用数据库。
+    wait-for-jobs-to-complete-on-shutdown: true # 应用关闭时，是否等待定时任务执行完成。默认为 false ，建议设置为 true
+    properties: # 添加 Quartz Scheduler 附加属性，更多可以看 http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/configuration.html 文档
+      org:
+        quartz:
+          # Scheduler 相关配置
+          scheduler:
+            instanceName: schedulerName
+            instanceId: AUTO # 自动生成 instance ID
+          # JobStore 相关配置
+          jobStore:
+            # JobStore 实现类。可见博客：https://blog.csdn.net/weixin_42458219/article/details/122247162
+            class: org.springframework.scheduling.quartz.LocalDataSourceJobStore
+            isClustered: true # 是集群模式
+            clusterCheckinInterval: 15000 # 集群检查频率，单位：毫秒。默认为 15000，即 15 秒
+            misfireThreshold: 60000 # misfire 阀值，单位：毫秒。
+          # 线程池相关配置
+          threadPool:
+            threadCount: 25 # 线程池大小。默认为 10 。
+            threadPriority: 5 # 线程优先级
+            class: org.quartz.simpl.SimpleThreadPool # 线程池类型
+    jdbc: # 使用 JDBC 的 JobStore 的时候，JDBC 的配置
+      initialize-schema: NEVER # 是否自动使用 SQL 初始化 Quartz 表结构。这里设置成 never ，我们手动创建表结构。
+
+--- #################### 消息队列相关 ####################
+
+# 日志文件配置
+logging:
+  file:
+    name: ${user.home}/logs/${spring.application.name}.log # 日志文件名，全路径
+  level:
+    # 配置自己写的 MyBatis Mapper 打印日志
+    io.github.portaldalaran.kalimdor.system.dal.mysql: error
+    io.github.portaldalaran.kalimdor.infra.dal.mysql: debug
+debug: false
+
+--- #################### 微信公众号、小程序相关配置 ####################
+wx:
+  mp: # 公众号配置（必填），参见 https://github.com/Wechat-Group/WxJava/blob/develop/spring-boot-starters/wx-java-mp-spring-boot-starter/README.md 文档
+    app-id:
+    secret:
+    # 存储配置，解决 AccessToken 的跨节点的共享
+    config-storage:
+      type: RedisTemplate # 采用 RedisTemplate 操作 Redis，会自动从 Spring 中获取
+      key-prefix: wx # Redis Key 的前缀
+      http-client-type: HttpClient # 采用 HttpClient 请求微信公众号平台
+  miniapp: # 小程序配置（必填），参见 https://github.com/Wechat-Group/WxJava/blob/develop/spring-boot-starters/wx-java-miniapp-spring-boot-starter/README.md 文档
+    appid:
+    secret:
+    config-storage:
+      type: RedisTemplate # 采用 RedisTemplate 操作 Redis，会自动从 Spring 中获取
+      key-prefix: wa # Redis Key 的前缀
+      http-client-type: HttpClient # 采用 HttpClient 请求微信公众号平台
+
+# 设置当前项目所有自定义的配置
+kalimdor:
+  captcha:
+    enable: false # 本地环境，暂时关闭图片验证码，方便登录等接口的测试；
+  api-encrypt:
+    enable: false # 公开基线关闭。开启前运行 GenCryptConfigKeys 生成密钥，不要把生产密钥提交进仓库
+    algorithm: SM4 # 加密算法，支持 AES、RSA、SM4、SM2 等
+  # crypt 不在这里写密钥。缺省时用 CryptProperties 的演示默认值，生产环境必须更换。
+  security:
+    mock-enable: false
+  access-log: # 访问日志的配置项
+    enable: false
+  demo: false # 关闭演示模式
+  mcp: # MCP（智能体工具入口）配置；详见 design/McpService.md
+    enabled: true
+    server-name: kalimdor-mcp
+    server-version: 0.0.1
+    protocol-version: 2024-11-05
+    executor:
+      safe-core-pool-size: 4
+      safe-max-pool-size: 16
+      safe-queue-capacity: 200
+      safe-timeout-seconds: 30
+      privileged-core-pool-size: 2
+      privileged-max-pool-size: 8
+      privileged-queue-capacity: 50
+      privileged-timeout-seconds: 120
+      destructive-core-pool-size: 1
+      destructive-max-pool-size: 2
+      destructive-queue-capacity: 10
+      destructive-timeout-seconds: 300
+    rate-limit:
+      enabled: true
+      safe-rpm: 600
+      privileged-rpm: 60
+      destructive-rpm: 10
+    audit:
+      enabled: true
+      mask-fields: [password, secret, token, accessToken, refreshToken, idCard, mobile, phone, creditCard]
+
+justauth:
+  enabled: true
+  type:
+    DINGTALK: # 钉钉
+      client-id: 
+      client-secret: 
+      ignore-check-redirect-uri: true
+    WECHAT_ENTERPRISE: # 企业微信
+      client-id: 
+      client-secret: 
+      agent-id: 
+      ignore-check-redirect-uri: true
+    # noinspection SpringBootApplicationYaml
+    WECHAT_MINI_PROGRAM: # 微信小程序
+      client-id: 
+      client-secret: 
+      ignore-check-redirect-uri: true
+      ignore-check-state: true # 微信小程序，不会使用到 state，所以不进行校验
+    WECHAT_MP: # 微信公众号
+      client-id: 
+      client-secret: 
+      ignore-check-redirect-uri: true
+  cache:
+    type: REDIS
+    prefix: 'social_auth_state:' # 缓存前缀，目前只对 Redis 缓存生效，默认 JUSTAUTH::STATE::
+    timeout: 24h # 超时时长，目前只对 Redis 缓存生效，默认 3 分钟

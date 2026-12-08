@@ -1,0 +1,34 @@
+# 本地依赖：端口对齐 application-local.yaml
+#   MySQL  localhost:8106  库 kalimdor / 用户 root / 密码 kalimdor
+#   Redis  localhost:8100
+#
+#   docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: kalimdor-mysql
+    ports:
+      - "8106:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: kalimdor
+      MYSQL_DATABASE: kalimdor
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=caching_sha2_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pkalimdor"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: kalimdor-redis
+    ports:
+      - "8100:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

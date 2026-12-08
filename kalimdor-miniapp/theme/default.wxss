@@ -1,0 +1,23 @@
+/* 星光之地：Kalimdor 品牌令牌。改色先改这里，再映射管理端。 */
+page {
+  --km-bg: #f2f3f8;
+  --km-bg-section: #e6e8f0;
+  --km-surface: #ffffff;
+  --km-divider: #d5d9e6;
+  --km-border: var(--km-divider);
+  --km-text: #1a1e2e;
+  --km-text-2: #5a6178;
+  --km-muted: var(--km-text-2);
+  --km-text-3: #8a91a8;
+  --km-primary: #4a5fa8;
+  --km-primary-dk: #343f78;
+  --km-primary-lt: #eef0f8;
+  --km-accent: #c4b07a;
+  --km-accent-dk: #8a7848;
+  --km-danger: #b54747;
+  --km-danger-lt: #f7eeee;
+  --km-success: #3d7a6a;
+  --km-night: #12172a;
+  --km-night-lift: #1c2440;
+  --km-night-text: #a8b4d4;
+}

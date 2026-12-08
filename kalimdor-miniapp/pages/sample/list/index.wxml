@@ -1,0 +1,17 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+  <view wx:elif="{{error}}" class="muted">{{error}}</view>
+  <view wx:elif="{{list.length === 0}}" class="muted">暂无示例内容</view>
+  <block wx:else>
+    <view
+      class="item"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <text class="title">{{item.title}}</text>
+      <text class="summary">{{item.summary || ''}}</text>
+    </view>
+  </block>
+</view>

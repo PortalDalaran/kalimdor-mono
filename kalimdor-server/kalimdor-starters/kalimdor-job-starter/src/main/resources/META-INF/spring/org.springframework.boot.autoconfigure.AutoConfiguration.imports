@@ -1,0 +1,2 @@
+io.github.portaldalaran.kalimdor.framework.job.config.KalimdorAsyncAutoConfiguration
+io.github.portaldalaran.kalimdor.framework.job.config.KalimdorQuartzAutoConfiguration

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "kalimdor-system": {
+      "url": "http://localhost:21011/mcp-api/endpoint/system",
+      "headers": {
+        "Authorization": "Bearer ${MCP_TOKEN}"
+      }
+    },
+    "kalimdor-codegen": {
+      "url": "http://localhost:21011/mcp-api/endpoint/codegen",
+      "headers": {
+        "Authorization": "Bearer ${MCP_TOKEN}"
+      }
+    }
+  }
+}

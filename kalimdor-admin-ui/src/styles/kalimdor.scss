@@ -1,0 +1,131 @@
+.el-table {
+  .kalimdor_el_table_header th.el-table__cell {
+    background: #f9f9f9;
+    color: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid #e8e8e8;
+    padding: 15px 0px;
+  }
+  .coquettish_el_table_header th.el-table__cell {
+    background: #d3efdb;
+    color: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid #bef9d7;
+    padding: 15px 0px;
+  }
+  .kalimdor_el_table_row .el-table__cell {
+    padding: 12px 0px;
+  }
+  .kalimdor_el_table_cell .cell {
+    word-wrap: break-word;
+    white-space: normal;
+  }
+}
+
+.custom_many_toolbar {
+  padding: 10px 5px;
+}
+
+.kalimdor_toolbar {
+  padding: 20px 5px;
+}
+
+.kalimdor_queryfrom {
+  margin-top: 20px;
+}
+.kalimdor_dialog_el_form {
+  .el-form-item {
+    margin-bottom: 30px;
+  }
+}
+//详情弹窗样式--开始
+.kalimdor_dialog_el_desc {
+  --kalimdor-desc-label-width: 152px;
+  padding: 8px 0;
+  font-family: var(--el-font-family);
+  .custom_el_desc_label {
+    width: var(--kalimdor-desc-label-width) !important;
+    min-width: var(--kalimdor-desc-label-width) !important;
+    max-width: var(--kalimdor-desc-label-width) !important;
+    padding: 10px 12px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--el-text-color-secondary) !important;
+    background: var(--el-fill-color-light);
+  }
+  .custom_el_desc_label_middle {
+    font-size: 13px;
+    color: var(--el-text-color-primary);
+    text-align: left;
+    line-height: 20px;
+  }
+  .el-descriptions__table {
+    border-radius: 8px;
+    overflow: hidden;
+    border-color: var(--el-border-color-lighter);
+    table-layout: fixed;
+  }
+  .el-descriptions__cell {
+    padding: 10px 12px;
+    vertical-align: top;
+  }
+  .el-descriptions__content {
+    font-size: 13px;
+    color: var(--el-text-color-primary);
+    text-align: left;
+    line-height: 20px;
+    word-break: break-word;
+  }
+}
+//详情弹窗样式--结束
+
+.custom_answer_el_form_item_content {
+  display: inline-flex;
+  align-items: center;
+  width: 600px;
+}
+
+.custom_tabs_toolbar {
+  padding: 5px 5px 10px;
+}
+
+.custom_dept_law_col {
+  padding: 0px 10px 5px 0px;
+
+  .el-checkbox__label {
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 20px;
+  }
+}
+
+// 长文本时，dialog
+.lc-el-dialog {
+  display: flex;
+  height: 850px;
+  overflow: hidden;
+  justify-content: space-between;
+  flex-flow: column;
+  :is-fullscreen {
+    height: 100%;
+  }
+  .el-dialog__body {
+    overflow: auto;
+    height: 100%;
+  }
+}
+.lc-el-collapse {
+  border: 0 !important;
+  .el-collapse-item {
+    border: 0 !important;
+  }
+  .el-collapse-item__wrap {
+    border: 0 !important;
+  }
+  .el-collapse-item__header {
+    font-size: 16px;
+    border-bottom: 1px solid var(--el-border-color) !important;
+    background-color: #eeeeee90;
+    padding: 0 20px;
+  }
+}

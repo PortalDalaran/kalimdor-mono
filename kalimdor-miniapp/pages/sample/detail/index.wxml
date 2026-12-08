@@ -1,0 +1,9 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+  <view wx:elif="{{error}}" class="muted">{{error}}</view>
+  <block wx:else>
+    <text class="title">{{item.title}}</text>
+    <text class="summary">{{item.summary || ''}}</text>
+    <rich-text wx:if="{{item.content}}" class="content" nodes="{{item.content}}"></rich-text>
+  </block>
+</view>

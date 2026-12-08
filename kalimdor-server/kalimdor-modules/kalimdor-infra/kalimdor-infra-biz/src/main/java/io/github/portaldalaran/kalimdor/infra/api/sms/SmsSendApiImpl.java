@@ -1,0 +1,27 @@
+package io.github.portaldalaran.kalimdor.infra.api.sms;
+
+import io.github.portaldalaran.kalimdor.infra.api.sms.dto.send.SmsSendSingleToUserReqDTO;
+import io.github.portaldalaran.kalimdor.infra.service.sms.SmsSendService;
+import jakarta.annotation.Resource;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+/**
+ * 短信发送 API 接口
+ *
+ * @author 芋道源码
+ */
+@Service
+@Validated
+public class SmsSendApiImpl implements SmsSendApi {
+
+    @Resource
+    private SmsSendService smsSendService;
+
+    @Override
+    public Long sendSingleSmsToAdmin(SmsSendSingleToUserReqDTO reqDTO) {
+        return smsSendService.sendSingleSmsToAdmin(reqDTO.getMobile(), reqDTO.getUserId(),
+                reqDTO.getTemplateCode(), reqDTO.getTemplateParams());
+    }
+
+}
