@@ -2,7 +2,9 @@
 
 托举代码质量，与 Agent 一起管理数字化世界。
 
-[中文](#中文) · [给 AI 的启动](#给-ai-的启动) · [English](#english) · [Start for an agent](#start-for-an-agent)
+网站：<https://www.kalimdor.top/>
+
+[中文](#中文) · [给 AI 的启动](#给-ai-的启动) · [English](#english) · [Start for an agent](#start-for-an-agent) · [网站](https://www.kalimdor.top/)
 
 ---
 
@@ -137,7 +139,7 @@ kalimdor-mono/
 | 验收 | `scripts/verify.ps1`，四步 |
 | 规范 | `kalimdor-design/current` |
 
-介绍站不接登录、不调业务 API，也不是事实源。端口和模块边界以 [kalimdor-design/current/00-overview.md](kalimdor-design/current/00-overview.md) 为准。文档与代码冲突时以代码为准。
+介绍站不接登录、不调业务 API，也不是事实源；线上地址 <https://www.kalimdor.top/>。端口和模块边界以 [kalimdor-design/current/00-overview.md](kalimdor-design/current/00-overview.md) 为准。文档与代码冲突时以代码为准。
 
 ### SCDD 闭环开发范式
 
@@ -258,6 +260,8 @@ Spec-Code Dual-loop Development（自创）。规范驱动代码，代码回证�
 ---
 
 # English
+
+Website: <https://www.kalimdor.top/>
 
 Kalimdor is a management-backend framework that already runs. Kalimdor-Mono is the AI co-development scaffold built on top of it. This repository holds both: the framework covers auth, tenants, storage, and audit; the scaffold keeps people and agents on one spec until the business work is done.
 
@@ -388,7 +392,7 @@ kalimdor-mono/
 | Verification | `scripts/verify.ps1`, four steps |
 | Spec | `kalimdor-design/current` |
 
-The intro site has no login and calls no business API. It is not the source of truth. Ports and module boundaries follow [kalimdor-design/current/00-overview.md](kalimdor-design/current/00-overview.md). When docs and code disagree, the code wins.
+The intro site has no login and calls no business API. It is not the source of truth. Live site: <https://www.kalimdor.top/>. Ports and module boundaries follow [kalimdor-design/current/00-overview.md](kalimdor-design/current/00-overview.md). When docs and code disagree, the code wins.
 
 ### SCDD
 
