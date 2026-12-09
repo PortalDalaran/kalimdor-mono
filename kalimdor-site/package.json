@@ -1,7 +1,7 @@
 {
   "name": "kalimdor-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.1",
   "type": "module",
   "description": "Kalimdor 对外介绍站（静态 H5）",
   "scripts": {

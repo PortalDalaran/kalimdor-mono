@@ -20,7 +20,7 @@
     <url>https://github.com/portaldalaran/kalimdor-mono</url>
 
     <properties>
-        <revision>0.0.1-SNAPSHOT</revision>
+        <revision>0.1</revision>
         <!-- Maven 相关 -->
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>

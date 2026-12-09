@@ -1,6 +1,6 @@
 {
   "name": "kalimdor-miniapp",
-  "version": "0.1.0",
+  "version": "0.1",
   "private": true,
   "description": "Kalimdor AI coding scaffold — WeChat miniapp shell with sample module",
   "scripts": {
