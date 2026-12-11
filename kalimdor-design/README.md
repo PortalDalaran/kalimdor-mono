@@ -7,6 +7,7 @@
 
 - [CONVENTIONS.md](CONVENTIONS.md) — 写法与 AI 操作步骤
 - [current/00-overview.md](current/00-overview.md) — 总设计
+- [current/framework-utils.md](current/framework-utils.md) — 后端工具类索引
 - [current/ui-visual.md](current/ui-visual.md) — 界面视觉（星光之地；小程序令牌源，管理端映射）
 - [current/modules/](current/modules/) — 模块文档
 - [current/sql/](current/sql/) — 建表脚本与基线种子

@@ -62,6 +62,7 @@ npm run type-check
 | 管理端 | `kalimdor-admin-ui/src/{api,views}/sample/**` |
 | 小程序 | `kalimdor-miniapp/{services/sample.ts,pages/sample/**}` |
 | 文档 | `kalimdor-design/current/modules/sample.md` |
+| 后端工具 | `kalimdor-design/current/framework-utils.md` |
 
 新业务实体不要手抄：用 codegen 按金样例生成整套三端代码（MCP 工具
 `codegen_scaffold_entity`，或不启服务的 CLI）。

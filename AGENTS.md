@@ -5,6 +5,7 @@
 - 设计事实源：[`kalimdor-design/README.md`](kalimdor-design/README.md)
 - 规范：[`kalimdor-design/CONVENTIONS.md`](kalimdor-design/CONVENTIONS.md)
 - 金样例：`kalimdor-sample` 三端竖切
+- 后端工具：[`kalimdor-design/current/framework-utils.md`](kalimdor-design/current/framework-utils.md)
 - 完成标准：跑通 `scripts/verify`
 
 ## 国内环境：Docker 与镜像

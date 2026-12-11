@@ -10,7 +10,7 @@
 ## 0. 阅读指引
 
 - 人：读 §1–§5 了解边界  
-- AI：改模块前读对应 `modules/*.md`；新功能只许抄 `sample`
+- AI：改模块前读对应 `modules/*.md`；新功能只许抄 `sample`；写辅助逻辑前读 [framework-utils.md](framework-utils.md)
 
 ## 1. 产品定位
 
@@ -61,6 +61,8 @@ API 面只有三个，由 `WebProperties` 按 controller 包映射：
 
 auth 通过 `sample.api.member.MemberAuthApi` 读写会员；业务模块只依赖 `*-api`。
 
+后端工具类（framework、starters、业务模块里的 Utils / Helper / Coder）见 [framework-utils.md](framework-utils.md)。写辅助逻辑前先查这张表，签名以类源码为准。
+
 ## 7. 核心链路
 
 管理端登录 → 系统管理；小程序短信登录 → sample 列表/详情。
@@ -78,6 +80,10 @@ auth 通过 `sample.api.member.MemberAuthApi` 读写会员；业务模块只依�
 - 覆盖率数字门禁（前后端都只出报告）——暂缓
 
 ## 10. 变更记录
+
+### CH-20261211-01（2026-12-11）
+
+**新增**：后端工具类索引 [framework-utils.md](framework-utils.md)。framework、starters 与业务模块里的 Utils / Helper / Coder 只记场景、类和方法名，签名以源码为准。
 
 ### CH-20261208-01（2026-12-08）
 

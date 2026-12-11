@@ -15,6 +15,7 @@ alwaysApply: true
 |---|---|
 | `kalimdor-modules/kalimdor-{system,auth,infra,sample,codegen}/**` | 同名 `{module}.md` |
 | `kalimdor-framework/**`、`kalimdor-starters/**`、`kalimdor-launcher/**` | `00-overview.md` |
+| `kalimdor-framework/**/*{Utils,Helper}.java`、`kalimdor-starters/**/*{Utils,Util,Coder,Helper}.java`、`kalimdor-modules/**/*Utils.java` | 同时更新 `framework-utils.md` 的方法名 |
 | `kalimdor-admin-ui/src/{api,views}/sample/**` | `sample.md` |
 | `kalimdor-admin-ui/src/{api,views}/system/**` | `system.md` |
 | `kalimdor-admin-ui/src/{api,views}/infra/**` | `infra.md` |

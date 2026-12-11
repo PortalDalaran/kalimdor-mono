@@ -18,6 +18,7 @@
 | 路径 | 职责 |
 |---|---|
 | `current/00-overview.md` | 总设计 |
+| `current/framework-utils.md` | 后端工具类索引（framework、starters、模块；场景、类、方法名） |
 | `current/ui-visual.md` | 界面视觉索引（星光之地） |
 | `current/ui-visual-miniapp.md` | 小程序令牌源 |
 | `current/ui-visual-admin.md` | 管理端映射 classic 壳 |

@@ -26,6 +26,7 @@ description: 维护 Kalimdor 设计文档库与代码一致性。改动后端或
 | `kalimdor-modules/kalimdor-sample/**` | `sample.md` |
 | `kalimdor-admin-ui/src/**/sample/**` | `sample.md` |
 | `kalimdor-miniapp/**` | `sample.md` / `auth.md` |
+| `kalimdor-framework/**/*{Utils,Helper}.java`、`kalimdor-starters/**/*{Utils,Util,Coder,Helper}.java`、`kalimdor-modules/**/*Utils.java` | `framework-utils.md`（补方法名） |
 
 ## F 编号
 

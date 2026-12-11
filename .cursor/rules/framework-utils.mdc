@@ -1,0 +1,23 @@
+---
+description: 写 Java 时优先用已有工具类（framework、starters、模块）。先查索引，再打开类看签名。
+alwaysApply: true
+---
+
+# 优先用已有工具类
+
+写 Java 辅助逻辑前，先查 [`kalimdor-design/current/framework-utils.md`](kalimdor-design/current/framework-utils.md)。§1 命中就用那个类，再打开源码看当前签名。§2–§4 只有方法名。
+
+高频入口：
+
+- JSON：`JsonUtils`。要带 `BaseEnum` 时用 `JacksonUtils`
+- 时间：`Date` 用 `DateUtils`，`LocalDateTime` 用 `LocalDateTimeUtils`
+- 拷贝：同名属性 `BeanUtils.toBean`；分页 `PageResultUtils.toBean`；复杂映射用 MapStruct
+- 集合：`CollectionUtils`。金额（元，两位）`MoneyUtils.normalizeYuan`
+- 业务异常：`ServiceExceptionUtils.exception`。校验：`ValidationUtils.validate`，格式用 `RegexUtils`
+- Excel：`ExcelUtils`，字典列 `DictConvertUtils.fill`
+- 本地文件：`FileUtils`。业务上传下载用 `FileApi`
+- 加密：配置密钥用 `CryptHelper`。自带密钥再用 `AESCoder` / `RSACoder` / `SM2Coder` / `SM4Coder`
+- 租户：`TenantUtils`。数据权限：`DataPermissionUtils`。字典文案：`DictHelper`
+- 登录用户：请求里用 `SecurityFrameworkUtils`，WebSocket 会话用 `WebSocketFrameworkUtils`
+
+新增或重命名这些类的 public 方法时，在索引里补一行方法名。索引覆盖 framework、starters 和业务模块里的 `*Utils` / `*Helper` / `*Coder`。
