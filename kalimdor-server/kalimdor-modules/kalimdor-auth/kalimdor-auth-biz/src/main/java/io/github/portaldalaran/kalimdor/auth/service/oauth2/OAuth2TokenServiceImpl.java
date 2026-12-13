@@ -162,47 +162,62 @@ public class OAuth2TokenServiceImpl implements OAuth2TokenService {
     }
 
     /**
-     * 管理后台签发 MCP 令牌：访问/刷新令牌的过期时间由请求体与客户端配置共同决定；
-     * 刷新令牌过期时间通过 {@link #resolveMcpRefreshTokenExpiresTime} 计算，保证不早于访问令牌。
+     * 每人同时有效的智能体令牌上限。
+     */
+    private static final int MCP_TOKEN_MAX_ACTIVE = 5;
+
+    /**
+     * 管理后台签发 MCP 令牌。默认 8 小时，最长 30 天。刷新记录仍落库，但不交给智能体。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
     public OAuth2AccessTokenDO createMcpAccessToken(OAuth2McpTokenCreateReqVO reqVO) {
-        if (reqVO == null) {
-            reqVO = new OAuth2McpTokenCreateReqVO();
-        }
         OAuth2ClientDO clientDO = oauth2ClientService.validOAuthClientFromCache(OAuth2ClientEnum.MCP.code());
         Long userId = AuthenticationHolder.getLoginUserId();
         Integer userType = UserTypeEnum.MCP.getCode();
-        LocalDateTime accessExpiresTime = resolveMcpAccessTokenExpiresTime(clientDO, reqVO);
-        LocalDateTime refreshExpiresTime = resolveMcpRefreshTokenExpiresTime(clientDO, accessExpiresTime);
+        Long active = oauth2AccessTokenMapper.selectActiveCount(userId, userType, OAuth2ClientEnum.MCP.code());
+        if (active != null && active >= MCP_TOKEN_MAX_ACTIVE) {
+            throw exception0(ErrorCodeGlobalConstants.BAD_REQUEST.getCode(),
+                    "同时有效的智能体令牌不能超过 " + MCP_TOKEN_MAX_ACTIVE + " 个，请先吊销旧令牌");
+        }
+        LocalDateTime accessExpiresTime = resolveMcpExpiresTime(reqVO);
         return TenantUtils.execute(TenantContextHolder.getTenantId(), () -> {
             OAuth2RefreshTokenDO refreshTokenDO = createOAuth2RefreshToken(userId, userType, clientDO, clientDO.getScopes(),
-                    refreshExpiresTime);
+                    accessExpiresTime);
             return createOAuth2AccessToken(refreshTokenDO, clientDO, accessExpiresTime);
         });
     }
 
     /**
-     * 解析 MCP 访问令牌过期时间：显式 {@code expiresTime} 优先，否则为当前时间 + 客户端 {@code accessTokenValiditySeconds}。
+     * 按编号吊销当前用户自己的智能体令牌。
      */
-    private LocalDateTime resolveMcpAccessTokenExpiresTime(OAuth2ClientDO clientDO, OAuth2McpTokenCreateReqVO reqVO) {
-        if (reqVO.getExpiresTime() != null) {
-            if (!reqVO.getExpiresTime().isAfter(LocalDateTime.now())) {
-                throw exception0(ErrorCodeGlobalConstants.BAD_REQUEST.getCode(), "过期时间必须晚于当前时间");
-            }
-            return reqVO.getExpiresTime();
+    @Override
+    public void removeMcpAccessToken(Long id, Long userId) {
+        OAuth2AccessTokenDO token = oauth2AccessTokenMapper.selectById(id);
+        if (token == null
+                || !UserTypeEnum.MCP.getCode().equals(token.getUserType())
+                || !OAuth2ClientEnum.MCP.code().equals(token.getClientId())
+                || userId == null
+                || !userId.equals(token.getUserId())) {
+            throw exception0(ErrorCodeGlobalConstants.BAD_REQUEST.getCode(), "只能吊销自己的智能体令牌");
         }
-        return LocalDateTime.now().plusSeconds(clientDO.getAccessTokenValiditySeconds());
+        removeAccessToken(token.getAccessToken());
     }
 
     /**
-     * 解析 MCP 刷新令牌过期时间：须不早于访问令牌失效点，否则无法在访问失效前刷新。
+     * 不传过期时间时 8 小时；显式时间必须晚于现在，且不超过 30 天。
      */
-    private static LocalDateTime resolveMcpRefreshTokenExpiresTime(OAuth2ClientDO clientDO, LocalDateTime accessExpiresTime) {
-        LocalDateTime defaultRefreshExpires = LocalDateTime.now().plusSeconds(clientDO.getRefreshTokenValiditySeconds());
-        // 取「客户端默认刷新时长」与「访问令牌截止时刻」中较晚者
-        return accessExpiresTime.isAfter(defaultRefreshExpires) ? accessExpiresTime : defaultRefreshExpires;
+    private LocalDateTime resolveMcpExpiresTime(OAuth2McpTokenCreateReqVO reqVO) {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime expires = reqVO == null || reqVO.getExpiresTime() == null
+                ? now.plusHours(8) : reqVO.getExpiresTime();
+        if (!expires.isAfter(now)) {
+            throw exception0(ErrorCodeGlobalConstants.BAD_REQUEST.getCode(), "过期时间必须晚于当前时间");
+        }
+        if (expires.isAfter(now.plusDays(30))) {
+            throw exception0(ErrorCodeGlobalConstants.BAD_REQUEST.getCode(), "过期时间不能超过 30 天");
+        }
+        return expires;
     }
 
     /**

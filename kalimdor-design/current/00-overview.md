@@ -81,6 +81,10 @@ auth 通过 `sample.api.member.MemberAuthApi` 读写会员；业务模块只依�
 
 ## 10. 变更记录
 
+### CH-20261213-01（2026-12-13）
+
+**变更**：管理端可签发自己的智能体令牌。列表打码，明文只在签发时出现一次。详见 [auth.md](modules/auth.md) F-AUTH-004。
+
 ### CH-20261211-01（2026-12-11）
 
 **新增**：后端工具类索引 [framework-utils.md](framework-utils.md)。framework、starters 与业务模块里的 Utils / Helper / Coder 只记场景、类和方法名，签名以源码为准。

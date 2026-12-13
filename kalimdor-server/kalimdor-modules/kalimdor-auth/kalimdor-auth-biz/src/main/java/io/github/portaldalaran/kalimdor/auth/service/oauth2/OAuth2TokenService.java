@@ -79,15 +79,22 @@ public interface OAuth2TokenService {
     PageResult<OAuth2AccessTokenDO> getAccessTokenPage(OAuth2AccessTokenPageReqVO reqVO);
 
     /**
-     * 管理后台签发 MCP 访问令牌
+     * 管理后台签发 MCP 访问令牌。
      * <p>
-     * {@code userType=MCP}，{@code userId} 为当前登录用户。过期策略见 {@link OAuth2McpTokenCreateReqVO}：
-     * 不传或 {@code reqVO == null} 时访问令牌 = 当前时间 + 客户端 {@code accessTokenValiditySeconds}；
-     * 指定 {@code expiresTime} 时在该绝对时间点过期。刷新令牌过期时间不早于访问令牌。
+     * {@code userType=MCP}，{@code clientId=mcp}，{@code userId} 为当前登录用户。
+     * 默认 8 小时，最长 30 天，每人同时有效最多 5 个。调用方不要把刷新令牌交给智能体。
      *
-     * @param reqVO 过期策略；{@code null} 表示与「不传 JSON 体」相同，走客户端默认秒数
+     * @param reqVO 过期时间，可空
      * @return 访问令牌
      */
     OAuth2AccessTokenDO createMcpAccessToken(OAuth2McpTokenCreateReqVO reqVO);
+
+    /**
+     * 按编号吊销智能体令牌。只能吊销当前用户自己的。
+     *
+     * @param id     令牌编号
+     * @param userId 当前登录用户
+     */
+    void removeMcpAccessToken(Long id, Long userId);
 
 }

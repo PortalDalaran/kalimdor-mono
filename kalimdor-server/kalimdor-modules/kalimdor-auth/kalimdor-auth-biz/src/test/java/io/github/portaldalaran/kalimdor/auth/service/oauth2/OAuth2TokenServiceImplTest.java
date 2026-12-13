@@ -436,17 +436,18 @@ class OAuth2TokenServiceImplTest {
         }
 
         @Test
-        @DisplayName("请求体为 null → 使用客户端默认有效期，刷新令牌不早于访问令牌")
+        @DisplayName("请求体为 null → 默认 8 小时，刷新令牌与访问令牌同时截止")
         void nullReqVO_defaults() {
             mockMcpClient(600, 1200);
 
             OAuth2AccessTokenDO result = service.createMcpAccessToken(null);
 
             assertThat(result.getUserType()).isEqualTo(UserTypeEnum.MCP.getCode());
-            assertThat(result.getExpiresTime()).isAfter(LocalDateTime.now().plusSeconds(500));
+            assertThat(result.getExpiresTime()).isAfter(LocalDateTime.now().plusHours(7));
+            assertThat(result.getExpiresTime()).isBefore(LocalDateTime.now().plusHours(9));
             ArgumentCaptor<OAuth2RefreshTokenDO> captor = ArgumentCaptor.forClass(OAuth2RefreshTokenDO.class);
             verify(oauth2RefreshTokenMapper).insert(captor.capture());
-            assertThat(captor.getValue().getExpiresTime()).isAfterOrEqualTo(result.getExpiresTime());
+            assertThat(captor.getValue().getExpiresTime()).isEqualTo(result.getExpiresTime());
         }
 
         @Test
@@ -475,18 +476,30 @@ class OAuth2TokenServiceImplTest {
         }
 
         @Test
-        @DisplayName("访问令牌截止晚于刷新默认时长 → 刷新令牌顺延到访问令牌截止点")
-        void refreshExpiryExtended() {
-            mockMcpClient(600, 60);
-            LocalDateTime expires = LocalDateTime.now().plusHours(2);
+        @DisplayName("显式过期时间超过 30 天 → BAD_REQUEST")
+        void explicitBeyond30Days() {
+            mockMcpClient(600, 1200);
             OAuth2McpTokenCreateReqVO reqVO = new OAuth2McpTokenCreateReqVO();
-            reqVO.setExpiresTime(expires);
+            reqVO.setExpiresTime(LocalDateTime.now().plusDays(31));
 
-            service.createMcpAccessToken(reqVO);
+            assertThatThrownBy(() -> service.createMcpAccessToken(reqVO))
+                    .isInstanceOf(ServiceException.class)
+                    .extracting(e -> ((ServiceException) e).getCode())
+                    .isEqualTo(400);
+            verify(oauth2RefreshTokenMapper, never()).insert(any(OAuth2RefreshTokenDO.class));
+        }
 
-            ArgumentCaptor<OAuth2RefreshTokenDO> captor = ArgumentCaptor.forClass(OAuth2RefreshTokenDO.class);
-            verify(oauth2RefreshTokenMapper).insert(captor.capture());
-            assertThat(captor.getValue().getExpiresTime()).isEqualTo(expires);
+        @Test
+        @DisplayName("同时有效已有 5 个 → 拒绝再签发")
+        void rejectWhenFiveActive() {
+            mockMcpClient(600, 1200);
+            when(oauth2AccessTokenMapper.selectActiveCount(9L, UserTypeEnum.MCP.getCode(), OAuth2ClientEnum.MCP.code()))
+                    .thenReturn(5L);
+
+            assertThatThrownBy(() -> service.createMcpAccessToken(null))
+                    .isInstanceOf(ServiceException.class)
+                    .hasMessageContaining("5");
+            verify(oauth2RefreshTokenMapper, never()).insert(any(OAuth2RefreshTokenDO.class));
         }
     }
 }

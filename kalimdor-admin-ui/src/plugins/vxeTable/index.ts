@@ -84,6 +84,8 @@ import {
 } from 'vxe-pc-ui'
 
 import { VxeTable, VxeColumn, VxeColgroup, VxeGrid, VxeToolbar } from 'vxe-table'
+// 按需加载改写成子路径后，不会执行 vxe-table 聚合入口；tableVersion 只在 vxe-ui 入口写入
+import 'vxe-table/es/vxe-ui/index.js'
 import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx'
 import ExcelJS from 'exceljs'
 // 导入主题变量，也可以重写主题变量

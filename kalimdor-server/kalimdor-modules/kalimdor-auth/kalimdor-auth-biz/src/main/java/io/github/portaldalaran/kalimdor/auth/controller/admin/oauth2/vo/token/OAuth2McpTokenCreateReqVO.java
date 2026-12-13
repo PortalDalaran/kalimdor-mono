@@ -16,7 +16,7 @@ public class OAuth2McpTokenCreateReqVO {
     /**
      * 访问令牌过期时间（绝对时间）
      * <p>
-     * 未指定时，按客户端 {@code accessTokenValiditySeconds} 计算相对过期时间。
+     * 未指定时默认 8 小时。显式时间必须晚于现在，且不超过 30 天。
      * JSON 中可为毫秒时间戳（数字），或字符串 {@code yyyy-MM-dd HH:mm:ss} / ISO-8601（{@code 2026-05-17T10:25:07}）。
      */
     private LocalDateTime expiresTime;

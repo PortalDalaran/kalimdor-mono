@@ -1,30 +1,43 @@
 import request from '@/config/axios'
 
-export interface OAuth2TokenVO {
-  id: number
-  accessToken: string
-  refreshToken: string
-  userId: number
-  userType: number
-  clientId: string
-  createTime: Date
-  expiresTime: Date
+/** 管理端智能体令牌 */
+export const entity = {
+  name: 'MCP令牌管理',
+  code: 'AuthMcpTokenClient',
+  module: 'auth',
+  modelVar: 'mcpToken',
+  routePath: 'mcp-token'
+}
+
+export interface OAuth2McpTokenVO {
+  id?: number
+  accessTokenMasked?: string
+  expiresTime?: string
+  createTime?: string
+}
+
+export interface OAuth2McpTokenCreateVO {
+  accessToken?: string
+  expiresTime?: string
+  endpoint?: string
+  hint?: string
 }
 
 export interface McpTokenCreateReq {
   expiresTime?: string
 }
 
+/** 签发令牌。明文只在这次响应里 */
 export const create = (data?: McpTokenCreateReq) => {
-  return request.post({ url: '/auth/oauth2-mcp-token/create', data })
+  return request.post<OAuth2McpTokenCreateVO>({ url: '/auth/oauth2-mcp-token/create', data })
 }
 
+/** 分页自己的令牌 */
 export const page = (params: PageParam) => {
   return request.get({ url: '/auth/oauth2-mcp-token/page', params })
 }
 
-export const deleteAccessToken = (accessToken: string) => {
-  return request.delete({
-    url: '/auth/oauth2-mcp-token/delete?accessToken=' + encodeURIComponent(accessToken)
-  })
+/** 按编号吊销令牌 */
+export const deleteById = (id: number) => {
+  return request.delete({ url: '/auth/oauth2-mcp-token/delete?id=' + id })
 }

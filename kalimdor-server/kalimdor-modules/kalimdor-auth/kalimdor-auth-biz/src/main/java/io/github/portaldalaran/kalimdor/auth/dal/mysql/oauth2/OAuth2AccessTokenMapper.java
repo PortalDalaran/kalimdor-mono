@@ -32,4 +32,15 @@ public interface OAuth2AccessTokenMapper extends BaseMapperX<OAuth2AccessTokenDO
                 .orderByDesc(OAuth2AccessTokenDO::getId));
     }
 
+    /**
+     * 统计某人尚未过期的指定客户端令牌数量。
+     */
+    default Long selectActiveCount(Long userId, Integer userType, String clientId) {
+        return selectCount(new LambdaQueryWrapperX<OAuth2AccessTokenDO>()
+                .eq(OAuth2AccessTokenDO::getUserId, userId)
+                .eq(OAuth2AccessTokenDO::getUserType, userType)
+                .eq(OAuth2AccessTokenDO::getClientId, clientId)
+                .gt(OAuth2AccessTokenDO::getExpiresTime, LocalDateTime.now()));
+    }
+
 }
