@@ -36,7 +36,8 @@ const remainingRouter: AppRouteRecordRaw[] = [
   {
     path: '/redirect',
     component: Layout,
-    name: 'Redirect',
+    // 父级不能与子路由同名，vue-router 5 要求路由名唯一
+    name: 'RedirectParent',
     children: [
       {
         path: '/redirect/:path(.*)',
