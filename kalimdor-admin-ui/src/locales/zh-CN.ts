@@ -137,7 +137,7 @@ export default {
     brandName: 'Kalimdor',
     portalBadge: '管理后台',
     heroTagline: 'AI coding scaffold',
-    heroHint: '系统管理、基础设施与金样例，在这里统一管理。',
+    heroHint: '系统管理、基础设施与范例，在这里统一管理。',
     heroPoint1: '用户与权限',
     heroPoint2: '字典与菜单',
     heroPoint3: '业务数据与配置',

@@ -15,10 +15,10 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * 以 kalimdor-sample 金样例源码为模板产出三端竖切代码。
+ * 以 kalimdor-sample 范例源码为模板产出三端竖切代码。
  *
- * <p>不内置任何代码模板：模板就是仓库里的金样例本身，逐文件读出来做标识符替换。
- * 因此金样例改了写法，生成结果自动跟着改，不存在模板与样例漂移的问题。
+ * <p>不内置任何代码模板：模板就是仓库里的范例本身，逐文件读出来做标识符替换。
+ * 因此范例改了写法，生成结果自动跟着改，不存在模板与样例漂移的问题。
  *
  * <p>本类只用 JDK API，不依赖 Spring，便于脱离容器验证。
  *
@@ -26,19 +26,19 @@ import java.util.stream.Stream;
  */
 public class GoldenSampleCodegen {
 
-    /** 金样例的模块名，也是被替换掉的模板标识 */
+    /** 范例的模块名，也是被替换掉的模板标识 */
     private static final String SAMPLE_MODULE = "sample";
-    /** 金样例的实体名 */
+    /** 范例的实体名 */
     private static final String SAMPLE_ENTITY = "SampleItem";
-    /** 金样例的资源段（权限码与 URL 的第二段） */
+    /** 范例的资源段（权限码与 URL 的第二段） */
     private static final String SAMPLE_RESOURCE = "item";
-    /** 金样例的中文显示名 */
+    /** 范例的中文显示名 */
     private static final String SAMPLE_DISPLAY_NAME = "示例内容";
-    /** 金样例的错误码段 */
+    /** 范例的错误码段 */
     private static final String SAMPLE_ERROR_CODE_GROUP = "1_001_001";
 
-    /** 只在金样例里成立、抄到新模块会误导人的提示语：整段括注一并去掉 */
-    private static final Pattern GOLDEN_SAMPLE_NOTE = Pattern.compile("（[^）]*金样例[^）]*）");
+    /** 只在范例里成立、抄到新模块会误导人的提示语：整段括注一并去掉 */
+    private static final Pattern GOLDEN_SAMPLE_NOTE = Pattern.compile("（[^）]*范例[^）]*）");
     /** 逐字替换的提示语 */
     private static final Map<String, String> SAMPLE_ONLY_HINTS = Map.of(
             "// 实体名（codegen / useCrudSchemas 约定）", "// 实体名（useCrudSchemas 约定）");
@@ -69,7 +69,7 @@ public class GoldenSampleCodegen {
      */
     public CodegenResult generate(CodegenSpec spec) {
         if (SAMPLE_MODULE.equals(spec.module())) {
-            throw new IllegalArgumentException("module 不能叫 sample，那是金样例自己");
+            throw new IllegalArgumentException("module 不能叫 sample，那是范例自己");
         }
         Map<String, String> files = new LinkedHashMap<>();
         for (Path source : collectTemplateFiles()) {
@@ -81,12 +81,12 @@ public class GoldenSampleCodegen {
             files.put(rewritePath(relative, spec), rewriteContent(content, spec));
         }
         if (files.isEmpty()) {
-            throw new IllegalStateException("金样例模板文件一个都没找到，检查 repoRoot：" + repoRoot);
+            throw new IllegalStateException("范例模板文件一个都没找到，检查 repoRoot：" + repoRoot);
         }
         return new CodegenResult(files, menuSql(spec), nextSteps(spec));
     }
 
-    /** 列出金样例模板文件清单（供 Agent 先看清要抄什么） */
+    /** 列出范例模板文件清单（供 Agent 先看清要抄什么） */
     public List<String> listTemplateFiles() {
         return collectTemplateFiles().stream().map(this::relative).toList();
     }
@@ -184,7 +184,7 @@ public class GoldenSampleCodegen {
     }
 
     /**
-     * 错误码常量只保留实体自己那条：member 的三条属于金样例与 auth 的联动示例。
+     * 错误码常量只保留实体自己那条：member 的三条属于范例与 auth 的联动示例。
      */
     private String trimErrorCodes(String content) {
         List<String> kept = new ArrayList<>();
@@ -264,7 +264,7 @@ public class GoldenSampleCodegen {
     }
 
     /**
-     * 从工作目录逐级向上找仓库根，供未配置 kalimdor.codegen.repo-root 时兜底。
+     * 从工作目录逐级向上找仓库根。
      *
      * @return 仓库根目录
      */
@@ -275,7 +275,7 @@ public class GoldenSampleCodegen {
                 return p;
             }
         }
-        throw new IllegalStateException("未找到仓库根目录，请配置 kalimdor.codegen.repo-root。查找起点：" + current
+        throw new IllegalStateException("未找到仓库根目录。查找起点：" + current
                 + "，向上各级目录都不含 " + Arrays.toString(new String[]{"kalimdor-server", ADMIN_UI_DIR}));
     }
 }

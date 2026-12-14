@@ -7,7 +7,7 @@ import io.github.portaldalaran.kalimdor.framework.tenant.core.db.TenantBaseDO;
 import lombok.*;
 
 /**
- * 示例内容 DO（金样例实体，AI 新功能请照此抄）
+ * 示例内容 DO（范例实体，AI 新功能请照此抄）
  *
  * @author aohee@163.com
  */

@@ -58,69 +58,62 @@ const whiteList = [
   '/oauthLogin/gitee'
 ]
 
-// 路由加载前
-router.beforeEach(async (to, from, next) => {
+// 路由加载前。vue-router 5 用返回值代替 next()
+router.beforeEach(async (to, from) => {
   start()
   loadStart()
   if (getAccessToken()) {
     if (to.path === '/login') {
-      next({ path: '/' })
-    } else {
-      const dictStore = useDictStoreWithOut()
-      const areaDistrictStore = useAreaDistrictStoreWithOut()
-      const userStore = useUserStoreWithOut()
-      const permissionStore = usePermissionStoreWithOut()
-      // 启动时加载默认配置（失败不阻塞启动）
-      useConfigPagingStoreWithOut()
-        .registerDefaults()
-        .catch((e) => {
-          // eslint-disable-next-line no-console
-          console.warn('[store] configPaging registerDefaults failed', e)
+      return { path: '/' }
+    }
+    const dictStore = useDictStoreWithOut()
+    const areaDistrictStore = useAreaDistrictStoreWithOut()
+    const userStore = useUserStoreWithOut()
+    const permissionStore = usePermissionStoreWithOut()
+    // 启动时加载默认配置（失败不阻塞启动）
+    useConfigPagingStoreWithOut()
+      .registerDefaults()
+      .catch((e) => {
+        console.warn('[store] configPaging registerDefaults failed', e)
+      })
+    // 异步加载字典
+    if (!dictStore.getIsSetDict) {
+      dictStore.setDictMap().then()
+    }
+    if (!areaDistrictStore.getIsSetSimpleList) {
+      areaDistrictStore.setSimpleList().catch(() => {})
+    }
+    if (!userStore.getIsSetUser) {
+      isRelogin.show = true
+      try {
+        await userStore.setUserInfoAction()
+        // 后端过滤菜单
+        await permissionStore.generateRoutes()
+        permissionStore.getAddRouters.forEach((route) => {
+          router.addRoute(route as unknown as RouteRecordRaw) // 动态添加可访问路由表
         })
-      // 异步加载字典
-      if (!dictStore.getIsSetDict) {
-        dictStore.setDictMap().then()
-      }
-      if (!areaDistrictStore.getIsSetSimpleList) {
-        areaDistrictStore.setSimpleList().catch(() => {})
-      }
-      if (!userStore.getIsSetUser) {
-        isRelogin.show = true
-        try {
-          await userStore.setUserInfoAction()
-          // 后端过滤菜单
-          await permissionStore.generateRoutes()
-          permissionStore.getAddRouters.forEach((route) => {
-            router.addRoute(route as unknown as RouteRecordRaw) // 动态添加可访问路由表
-          })
-          const redirectPath = from.query.redirect || to.path
-          // 修复跳转时不带参数的问题
-          const redirect = decodeURIComponent(redirectPath as string)
-          const { paramsObject: query } = parseURL(redirect)
-          const nextData =
-            to.path === redirect ? { ...to, replace: true } : { path: redirect, query }
-          next(nextData)
-        } catch {
-          // 刷新令牌过期等场景：axios 拦截器会清理 token 并跳转登录页，此处避免路由守卫永久阻塞
-          if (!getAccessToken()) {
-            next(`/login?redirect=${encodeURIComponent(to.fullPath)}`)
-          } else {
-            next(false)
-          }
-        } finally {
-          isRelogin.show = false
+        const redirectPath = from.query.redirect || to.path
+        // 修复跳转时不带参数的问题
+        const redirect = decodeURIComponent(redirectPath as string)
+        const { paramsObject: query } = parseURL(redirect)
+        const nextData = to.path === redirect ? { ...to, replace: true } : { path: redirect, query }
+        return nextData
+      } catch {
+        // 刷新令牌过期等场景：axios 拦截器会清理 token 并跳转登录页，此处避免路由守卫永久阻塞
+        if (!getAccessToken()) {
+          return `/login?redirect=${encodeURIComponent(to.fullPath)}`
         }
-      } else {
-        next()
+        return false
+      } finally {
+        isRelogin.show = false
       }
     }
-  } else {
-    if (whiteList.indexOf(to.path) !== -1) {
-      next()
-    } else {
-      next(`/login?redirect=${to.fullPath}`) // 否则全部重定向到登录页
-    }
+    return
   }
+  if (whiteList.indexOf(to.path) !== -1) {
+    return
+  }
+  return `/login?redirect=${to.fullPath}` // 否则全部重定向到登录页
 })
 
 router.afterEach((to) => {

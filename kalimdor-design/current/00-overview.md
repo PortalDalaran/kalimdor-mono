@@ -41,8 +41,8 @@ Java 25 / Spring Boot 3.5 / MyBatis-Plus / Redis / Vue3 / Element Plus / 原生�
 | auth | 登录 / OAuth2 / 小程序会员登录 | auth.md |
 | system | 用户角色菜单字典租户 | system.md |
 | infra | 文件短信配置日志 | infra.md |
-| sample | 金样例 + member_info | sample.md |
-| codegen | 按金样例产出新实体三端源码 | codegen.md |
+| sample | 范例 + member_info | sample.md |
+| codegen | 按范例产出新实体三端源码，入口 `scripts/tools/Codegen.java`，不进运行时 | codegen.md |
 
 ## 5. 端
 
@@ -69,17 +69,34 @@ auth 通过 `sample.api.member.MemberAuthApi` 读写会员；业务模块只依�
 
 ## 8. 已定决策
 
-- 新功能金样例是 `sample_item`，不是 system/notice  
+- 新功能范例是 `sample_item`，不是 system/notice  
 - Mapper 禁止注解 SQL  
 - API 前缀由 WebProperties 按 controller 包映射
 - 对外介绍站独立为 `kalimdor-site/`，不复用管理端布局、不调业务 API
 - 界面视觉以 `current/ui-visual.md` 为准：品牌 **星光之地**；小程序令牌源；管理端 classic 壳；介绍站 H5 长页同色
+- 本地依赖镜像以仓库根 `docker-compose.yml` 为准：MySQL `8.0.44`、Redis `8.10.2`
 
 ## 9. 尚未建设
 
 - 覆盖率数字门禁（前后端都只出报告）——暂缓
 
 ## 10. 变更记录
+
+### CH-20261214-08（2026-12-14）
+
+**变更**：仓库根 `docker-compose.yml` 的镜像固定为 `mysql:8.0.44` 与 `redis:8.10.2`。README、AGENTS.md、CLAUDE.md 与介绍站起手步骤与此一致。
+
+### CH-20261214-07（2026-12-14）
+
+**变更**：中文专名由「金样例」改为「范例」。菜单目录与现行文档同步。见 [sample.md](modules/sample.md) CH-20261214-07。
+
+### CH-20261214-06（2026-12-14）
+
+**变更**：代码生成 CLI 改名为 `scripts/tools/Codegen.java`。介绍站中英文文案与页面说明改为同一入口。见 [codegen.md](modules/codegen.md) CH-20261214-06。
+
+### CH-20261214-05（2026-12-14）
+
+**删除**：代码生成不再提供 MCP。launcher 去掉 `kalimdor-codegen` 依赖。生成只走 CLI。当时文件名是 `scripts/tools/CodegenPreview.java`，后改名为 `Codegen.java`，见 CH-20261214-06 与 [codegen.md](modules/codegen.md)。
 
 ### CH-20261213-01（2026-12-13）
 

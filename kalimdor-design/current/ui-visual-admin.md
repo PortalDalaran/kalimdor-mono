@@ -7,7 +7,7 @@
 | 代码 | `kalimdor-admin-ui/src/styles/kalimdorTheme.ts`、`src/styles/var.css` |
 | 令牌源 | [ui-visual-miniapp.md](ui-visual-miniapp.md) |
 
-管理端不另定品牌色。classic 壳的尺寸、金样例 `ContentWrap` 不变；颜色从 `--km-*` 翻译成 Element / 布局变量。
+管理端不另定品牌色。classic 壳的尺寸、范例 `ContentWrap` 不变；颜色从 `--km-*` 翻译成 Element / 布局变量。
 
 ## 1. 映射
 

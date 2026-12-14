@@ -8,23 +8,23 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * 不启服务预览 codegen 产物，和 MCP 工具 {@code codegen_scaffold_entity} 走同一套核心逻辑。
+ * 按范例替换标识符，产出新实体的三端源码。
  *
  * <p>先构建一次后端（{@code mvn -q -DskipTests install}），然后在仓库根目录执行：
  * <pre>
  * java -cp kalimdor-server/kalimdor-modules/kalimdor-codegen/target/classes \
- *      scripts/tools/CodegenPreview.java demo DemoItem demo_item item 演示内容 1_002_001
+ *      scripts/tools/Codegen.java demo DemoItem demo_item item 演示内容 1_002_001
  * </pre>
  *
- * <p>加 {@code --out <目录>} 把产物落到指定目录（不会写进仓库源码树），便于人工比对后再决定采用。
+ * <p>默认打印文件清单、菜单 SQL 与待办。加 {@code --out <目录>} 把源码写到该目录，不写进仓库源码树。
  *
  * @author aohee@163.com
  */
-public final class CodegenPreview {
+public final class Codegen {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 6) {
-            System.err.println("用法: CodegenPreview <module> <Entity> <table> <resource> <显示名> <errorCodeGroup> "
+            System.err.println("用法: Codegen <module> <Entity> <table> <resource> <显示名> <errorCodeGroup> "
                     + "[--out <目录>]");
             System.exit(1);
         }
@@ -59,6 +59,6 @@ public final class CodegenPreview {
         }
     }
 
-    private CodegenPreview() {
+    private Codegen() {
     }
 }

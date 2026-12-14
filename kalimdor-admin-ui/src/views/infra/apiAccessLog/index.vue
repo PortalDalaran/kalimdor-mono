@@ -78,7 +78,7 @@
           plain
           @click="handleExport"
           :loading="exportLoading"
-          v-hasPermi="['infra:api-access-log:export']"
+          v-hasPermi="['infra:access-log:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
@@ -125,7 +125,7 @@
             link
             type="primary"
             @click="openDetail(scope.row as ApiAccessLogApi.ApiAccessLogVO)"
-            v-hasPermi="['infra:api-access-log:query']"
+            v-hasPermi="['infra:access-log:query']"
           >
             详细
           </el-button>

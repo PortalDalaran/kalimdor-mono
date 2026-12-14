@@ -6,4 +6,4 @@ pnpm install
 pnpm local
 ```
 
-金样例页面：`src/views/sample/item`、`src/api/sample/item`（必须导出 `entity`）。
+范例页面：`src/views/sample/item`、`src/api/sample/item`（必须导出 `entity`）。

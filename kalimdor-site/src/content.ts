@@ -169,7 +169,7 @@ export const ARCH = {
       count: '16 个控制器'
     },
     { no: '03', name: 'auth', text: '登录 · OAuth2 · 社交 · 小程序会员', count: '11 个控制器' },
-    { no: '04', name: 'sample', text: '金样例 sample_item', count: '2 个控制器' }
+    { no: '04', name: 'sample', text: '范例 sample_item', count: '2 个控制器' }
   ],
   starters: [
     'web',
@@ -323,7 +323,7 @@ export const QUICKSTART = {
     {
       n: '1',
       title: '装环境',
-      body: 'Java 25、MySQL 8.4、Redis 7、Maven、pnpm。',
+      body: 'Java 25、MySQL 8.0.44、Redis 8.10.2、Maven、pnpm。',
       done: 'java -version 显示 25'
     },
     {
@@ -426,9 +426,9 @@ export const SCENES = {
     {
       title: '生成的代码可控',
       pain: '同一项目里并存两种写法：AI 生成的与手写的，在命名、分层、错误码上并不一致。评审时很难判断哪一处差异是合理的。',
-      fix: '把一份能跑通的代码当模板：金样例三端齐备，接口、页面、错误码照它走。新实体由代码生成器出骨架，写完跑验收四步。模板管骨架和写法，业务逻辑还得自己写。',
+      fix: '把一份能跑通的代码当模板：范例三端齐备，接口、页面、错误码照它走。新实体由 scripts/tools/Codegen.java 出骨架，写完跑验收四步。模板管骨架和写法，业务逻辑还得自己写。',
       gain: '新成员与 AI 的产出有共同参照，不必另行约定写法。',
-      tags: ['金样例', '生成器', '验收']
+      tags: ['范例', 'Codegen', '验收']
     },
     {
       title: '给系统插上 AI 的翅膀',
@@ -443,9 +443,12 @@ export const SCENES = {
 export const FLOW = {
   title: '如何使用',
   lead: '从仓库拉下来算起，五步走完第一个业务。前三步把环境和理解对齐，后两步交给 Agent 往前推。',
+  repos: [
+    { name: 'GitHub', href: 'https://github.com/PortalDalaran/kalimdor-mono' },
+    { name: 'Gitee', href: 'https://gitee.com/aohee/kalimdor-mono' }
+  ],
   command: {
     lines: [
-      { bin: 'git clone <repo> kalimdor-mono', comment: '# 拉下来' },
       { bin: 'docker compose up -d', comment: '# MySQL 8106 · Redis 8100' },
       { bin: 'scripts/verify.ps1', comment: '# 四步任一失败即非 0' }
     ]
@@ -478,7 +481,7 @@ export const FLOW = {
     {
       n: '5',
       title: '照着做',
-      body: '按计划往下：生成骨架、补业务逻辑、挂菜单建表、跑验收四步。每一步都由验收收口，改完的东西回证到文档，版本跟着升。',
+      body: '按计划往下：用 scripts/tools/Codegen.java 生成骨架、补业务逻辑、挂菜单建表、跑验收四步。每一步都由验收收口，改完的东西回证到文档，版本跟着升。',
       result: '一个能上线的实体'
     }
   ],
@@ -605,8 +608,8 @@ export const COOP_GAINS = {
     {
       no: '06',
       k: '交付',
-      v: '金样例定写法，codegen 出骨架，scripts/verify 四步判完成。新人接手先读样例，不用把旧代码通读一遍。',
-      anchor: 'codegen · verify'
+      v: '范例定写法，scripts/tools/Codegen.java 出骨架，scripts/verify 四步判完成。新人接手先读样例，不用把旧代码通读一遍。',
+      anchor: 'Codegen · verify'
     }
   ]
 } as const

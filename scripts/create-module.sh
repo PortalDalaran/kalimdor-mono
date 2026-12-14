@@ -68,7 +68,7 @@ cat > "$DOC" <<EOF
 EOF
 
 echo "Created $BASE and $DOC"
-echo "三端代码不要手抄：用 codegen 按金样例生成（会覆盖上面的 pom 骨架）"
+echo "三端代码不要手抄：用 codegen 按范例生成（会覆盖上面的 pom 骨架）"
 echo "  java -cp kalimdor-server/kalimdor-modules/kalimdor-codegen/target/classes \\"
-echo "       scripts/tools/CodegenPreview.java ${NAME} <Entity> ${NAME}_item item '显示名' 1_00X_001"
+echo "       scripts/tools/Codegen.java ${NAME} <Entity> ${NAME}_item item '显示名' 1_00X_001"
 echo "Next: add module to kalimdor-modules/pom.xml and launcher."

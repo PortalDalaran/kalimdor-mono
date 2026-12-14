@@ -29,20 +29,20 @@ export interface ApiErrorLogVO {
 
 // 查询列表API 访问日志
 export const getApiErrorLogPage = (params: PageParam) => {
-  return request.get({ url: '/infra/api-error-log/page', params })
+  return request.get({ url: '/infra/error-log/page', params })
 }
 
 // 更新 API 错误日志的处理状态
 export const updateApiErrorLogPage = (id: number, processStatus: number) => {
   return request.put({
-    url: '/infra/api-error-log/update-status?id=' + id + '&processStatus=' + processStatus
+    url: '/infra/error-log/update-status?id=' + id + '&processStatus=' + processStatus
   })
 }
 
 // 导出API 访问日志
 export const exportApiErrorLog = (params) => {
   return request.download({
-    url: '/infra/api-error-log/export-excel',
+    url: '/infra/error-log/export-excel',
     params
   })
 }

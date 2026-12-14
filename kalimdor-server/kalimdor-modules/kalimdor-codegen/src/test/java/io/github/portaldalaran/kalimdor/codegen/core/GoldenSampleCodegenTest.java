@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@link GoldenSampleCodegen} 用仓库里的金样例做标识符替换。
+ * {@link GoldenSampleCodegen} 用仓库里的范例做标识符替换。
  * 不连库：模板就是源码文件。
  *
  * @author aohee@163.com
@@ -37,7 +37,7 @@ class GoldenSampleCodegenTest {
     }
 
     @Test
-    @DisplayName("金样例一个文件都没有时拒绝生成")
+    @DisplayName("范例一个文件都没有时拒绝生成")
     void emptyTemplates(@TempDir Path dir) throws Exception {
         Files.createDirectories(dir.resolve("kalimdor-server"));
         Files.createDirectories(dir.resolve("kalimdor-admin-ui/src"));
@@ -50,7 +50,7 @@ class GoldenSampleCodegenTest {
     }
 
     @Test
-    @DisplayName("module 叫 sample 时拒绝，那是金样例自己")
+    @DisplayName("module 叫 sample 时拒绝，那是范例自己")
     void rejectSampleModule() {
         GoldenSampleCodegen codegen = new GoldenSampleCodegen(GoldenSampleCodegen.detectRepoRoot());
         CodegenSpec spec = new CodegenSpec("sample", "DemoItem", "demo_item", "item", "演示内容", "1_002_001");
@@ -60,7 +60,7 @@ class GoldenSampleCodegenTest {
     }
 
     @Test
-    @DisplayName("路径、权限、URL 和显示名按金样例替换")
+    @DisplayName("路径、权限、URL 和显示名按范例替换")
     void rewriteIdentifiers() {
         CodegenResult result = new GoldenSampleCodegen(GoldenSampleCodegen.detectRepoRoot())
                 .generate(CodegenSpecTest.demo());
@@ -73,7 +73,10 @@ class GoldenSampleCodegenTest {
         assertTrue(controller.contains("@RequestMapping(\"/demo/item\")"));
         assertTrue(controller.contains("demo:item:create"));
         assertTrue(controller.contains("class DemoItemController"));
-        assertFalse(controller.contains("金样例"));
+        assertFalse(controller.contains("范例"));
+        String parentPom = result.files().get("kalimdor-server/kalimdor-modules/kalimdor-demo/pom.xml");
+        assertTrue(parentPom.contains("业务实体竖切"));
+        assertFalse(parentPom.contains("范例"));
         String api = result.files().get(API);
         assertTrue(api.contains("export const entity = 'DemoItem'"));
         assertTrue(api.contains("// 实体名（useCrudSchemas 约定）"));
@@ -83,6 +86,7 @@ class GoldenSampleCodegenTest {
             assertFalse(content.contains("sample_item"), path);
             assertFalse(content.contains("sample:item"), path);
             assertFalse(content.contains("示例内容"), path);
+            assertFalse(content.contains("范例"), path);
         });
     }
 

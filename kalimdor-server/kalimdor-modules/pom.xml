@@ -12,7 +12,7 @@
     <artifactId>kalimdor-modules</artifactId>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
-    <description>业务模块层：认证、系统、基础设施、金样例、代码生成</description>
+    <description>业务模块层：认证、系统、基础设施、范例、代码生成</description>
 
     <modules>
         <module>kalimdor-system</module>

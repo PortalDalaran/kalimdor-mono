@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import static io.github.portaldalaran.kalimdor.framework.core.pojo.CommonResult.success;
 
 /**
- * 管理后台 - 示例内容（金样例 CRUD，新功能请照此抄）
+ * 管理后台 - 示例内容（范例 CRUD，新功能请照此抄）
  *
  * @author aohee@163.com
  */

@@ -66,6 +66,6 @@ $Doc = Join-Path $Root "kalimdor-design\current\modules\$Name.md"
 
 Write-Host "Created $Base and $Doc"
 Write-Host "Next: wire into kalimdor-modules/pom.xml + launcher."
-Write-Host "三端代码不要手抄：用 codegen 按金样例生成（会覆盖上面的 pom 骨架）"
+Write-Host "三端代码不要手抄：用 codegen 按范例生成（会覆盖上面的 pom 骨架）"
 Write-Host "  java -cp kalimdor-server/kalimdor-modules/kalimdor-codegen/target/classes \"
-Write-Host "       scripts/tools/CodegenPreview.java $Name <Entity> ${Name}_item item '显示名' 1_00X_001"
+Write-Host "       scripts/tools/Codegen.java $Name <Entity> ${Name}_item item '显示名' 1_00X_001"

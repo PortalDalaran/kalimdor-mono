@@ -27,7 +27,7 @@ Kalimdor 是一套已经能跑的管理后台框架。Kalimdor-Mono 是建在它
 - [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)
 - [kalimdor-design/README.md](kalimdor-design/README.md)、[kalimdor-design/CONVENTIONS.md](kalimdor-design/CONVENTIONS.md)
 
-环境：Java 25、Maven、pnpm、Docker。`java -version` 必须是 25。缺 Java、Maven 或 pnpm 就停下来说明缺什么，不要换一套运行时。没有 Docker，或 `docker compose` 拉不到镜像时，按 [CLAUDE.md](CLAUDE.md)「国内环境：Docker 与镜像」安装 Docker 或配置镜像加速器，再继续。
+环境：Java 25、Maven、pnpm、Docker。`java -version` 必须是 25。缺 Java、Maven 或 pnpm 就停下来说明缺什么，不要换一套运行时。Windows 上装 Docker 之前先执行 `wsl --status`。没有 WSL，或没有 Docker，或 `docker compose` 拉不到镜像时，按 [CLAUDE.md](CLAUDE.md)「国内环境：Docker 与镜像」处理，再继续。Docker Desktop 用 WSL2 后端安装。
 
 1. **对齐数据库，不要新造第三套配置。** 先读 `kalimdor-server/kalimdor-launcher/src/main/resources/application-local.yaml` 里的数据源和 Redis，试连。连得上就用它，不要改。连不上再在仓库根执行 `docker compose up -d`，等到 `kalimdor-mysql`、`kalimdor-redis` 都是 healthy，然后把 yaml 改成与 `docker-compose.yml` 一致：MySQL `localhost:8106`、库 `kalimdor`、用户 `root`、密码 `kalimdor`；Redis `localhost:8100`、无密码。无密码时删掉或注释 `spring.data.redis.password`，并注释 Redisson 的 `password` 行，不要写成空字符串。`application.yaml` 的 profile 已是 `local`，不要再加一套 profile。口令只留在本地 yaml，不要写进提交说明。
 2. **空库才导入。** 库里已有 `system_users` 就跳过。否则按这个顺序导入 `kalimdor-design/current/sql/`，脚本是 `CREATE TABLE IF NOT EXISTS`，可以重跑：
@@ -97,7 +97,7 @@ Kalimdor 是一套已经能跑的管理后台框架。Kalimdor-Mono 是建在它
 
 **从 0 起一个全栈项目。** 新建项目时，后端骨架、管理端页面、小程序入口往往要分别搭建，端口、接口前缀、鉴权方式各定一套，三端还没联通，业务还没开始写。这里一个仓库同时拉起三端：后端 `10101`，管理端 `10100`，小程序走 `/miniapp-api`。登录、权限、租户与审计由 starter 提供，接入即用。代价是代码按既定分层存放，越层调用过不了验收。项目从第一天起进入业务开发。
 
-**生成的代码可控。** 同一项目里并存 AI 生成与手写两种写法时，命名、分层、错误码对不齐，评审很难判断哪一处差异是合理的。这里把一份能跑通的代码当模板：金样例 `kalimdor-sample` 三端齐备，接口、页面、错误码照它走。新实体由代码生成器出骨架，写完跑验收。模板管骨架和写法，业务逻辑还得自己写。新成员与 AI 的产出有共同参照。
+**生成的代码可控。** 同一项目里并存 AI 生成与手写两种写法时，命名、分层、错误码对不齐，评审很难判断哪一处差异是合理的。这里把一份能跑通的代码当模板：范例 `kalimdor-sample` 三端齐备，接口、页面、错误码照它走。新实体由 `scripts/tools/Codegen.java` 出骨架，写完跑验收。模板管骨架和写法，业务逻辑还得自己写。新成员与 AI 的产出有共同参照。
 
 **给系统插上 AI 的翅膀。** 数据若只留在业务页面里，运营取一个数要提需求、等排期、再核对口径，合同与表格只能逐条录入。这里把实体的读与写开放为 MCP 接口，沿用同一套权限码：Agent 取数时当场组合、计算并写回，资料按字段抽取后落库。权限范围与审计规则对 Agent 与员工一致，越权访问会被拦下。员工与 Agent 使用同一套数据、同一套权限。
 
@@ -113,9 +113,9 @@ scripts/verify.ps1                       # 四步任一失败即非 0
 
 1. **拉下来。** 克隆仓库，起 MySQL 与 Redis，先跑一次验收。四步都过，环境就是干净的；哪一步红，先修环境，再写代码。本地能编译、能建库。
 2. **交给 Agent。** 把仓库根目录开进一个能读文件的 Agent，把上文「给 AI 的启动」里那段原话贴给它。它会先读 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md) 与 [kalimdor-design/README.md](kalimdor-design/README.md)，再把后端和管理端拉起来。Agent 手里有同一份规范。
-3. **跑通 demo。** 起后端 `10101`、管理端 `10100`，把 sample 模块点开，列表、新增、编辑走一遍。`sample_item` 能增删改查，说明环境和理解对得上。登录后左侧应能看到「系统管理」「基础设施」「金样例」。
+3. **跑通 demo。** 起后端 `10101`、管理端 `10100`，把 sample 模块点开，列表、新增、编辑走一遍。`sample_item` 能增删改查，说明环境和理解对得上。登录后左侧应能看到「系统管理」「基础设施」「范例」。
 4. **讲场景。** 用人话告诉它：谁、在什么情况下、要做什么、想拿到什么结果。例如「采购员月底要把一批合同录进系统，编号在扫描件上」。它写进 `kalimdor-design/topics`，出带版本的需求、原型、设计文档与实施计划，你拍板。
-5. **照着做。** 按计划往下：生成骨架、补业务逻辑、挂菜单建表、跑验收四步。每一步都由验收收口，改完的东西回证到文档，版本跟着升。得到一个能上线的实体。
+5. **照着做。** 按计划往下：用 `scripts/tools/Codegen.java` 生成骨架、补业务逻辑、挂菜单建表、跑验收四步。每一步都由验收收口，改完的东西回证到文档，版本跟着升。得到一个能上线的实体。
 
 验收不覆盖介绍站。改 `kalimdor-site` 要单独跑 `vue-tsc --noEmit` 与 `vite build`。任务未跑通 `scripts/verify` 不算完成。
 
@@ -179,7 +179,7 @@ Spec-Code Dual-loop Development（自创）。规范驱动代码，代码回证�
 | system | 用户 · 角色 · 菜单 · 部门 · 岗位 · 字典 · 租户（19 个控制器） |
 | infra | 文件 · 短信 · 邮件 · 任务 · 日志 · 配置（16 个控制器） |
 | auth | 登录 · OAuth2 · 社交 · 小程序会员（11 个控制器） |
-| sample | 金样例 `sample_item`（2 个控制器） |
+| sample | 范例 `sample_item`（2 个控制器） |
 
 12 个 starter：web、security、mybatis、redis、mq、job、websocket、sms、crypt、tenant、dp、mcp。
 
@@ -219,8 +219,8 @@ Spec-Code Dual-loop Development（自创）。规范驱动代码，代码回证�
 
 装环境、起依赖、初始化、改配置、启动。五步之后三端都在本地跑起来。
 
-1. **装环境。** Java 25、MySQL 8.4、Redis 7、Maven、pnpm。`java -version` 显示 25。
-2. **起依赖。** 在仓库根执行 `docker compose up -d`。MySQL 在 `8106`，Redis 在 `8100`，库名 `kalimdor`。两个容器是 running。
+1. **装环境。** Java 25、MySQL 8.0.44、Redis 8.10.2、Maven、pnpm。`java -version` 显示 25。
+2. **起依赖。** Windows 先确认 WSL：`wsl --status` 能用再继续。没有就先安装 WSL，并重开终端。Docker Desktop 用 WSL2 后端安装。然后在仓库根执行 `docker compose up -d`。MySQL 在 `8106`，Redis 在 `8100`，库名 `kalimdor`。两个容器是 running。
 3. **初始化。** 按顺序导入 `kalimdor-design/current/sql/`：`system.sql` → `infra.sql` → `auth.sql` → `sample.sql` → `quartz.sql` → `00-baseline-seed.sql`。表建完后设管理员口令（脚手架不内置任何口令）：
 
    ```powershell
@@ -280,7 +280,7 @@ Read these four files before any command:
 - [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)
 - [kalimdor-design/README.md](kalimdor-design/README.md), [kalimdor-design/CONVENTIONS.md](kalimdor-design/CONVENTIONS.md)
 
-Toolchain: Java 25, Maven, pnpm, Docker. `java -version` must report 25. If Java, Maven, or pnpm is missing, stop and say which. Do not switch runtimes. If Docker is missing, or `docker compose` cannot pull images, follow 「国内环境：Docker 与镜像」 in [CLAUDE.md](CLAUDE.md): install Docker, or configure a registry mirror, before continuing.
+Toolchain: Java 25, Maven, pnpm, Docker. `java -version` must report 25. If Java, Maven, or pnpm is missing, stop and say which. Do not switch runtimes. On Windows, run `wsl --status` before installing Docker. If WSL is missing, Docker is missing, or `docker compose` cannot pull images, follow 「国内环境：Docker 与镜像」 in [CLAUDE.md](CLAUDE.md) before continuing. Install Docker Desktop with the WSL2 backend.
 
 1. **Align the database. Do not invent a third config.** Read the datasource and Redis in `kalimdor-server/kalimdor-launcher/src/main/resources/application-local.yaml` and try to connect. If it connects, use it and do not edit it. If it does not, run `docker compose up -d` from the repository root, wait until `kalimdor-mysql` and `kalimdor-redis` are healthy, then change the yaml to match `docker-compose.yml`: MySQL `localhost:8106`, database `kalimdor`, user `root`, password `kalimdor`; Redis `localhost:8100` with no password. With no Redis password, delete or comment out `spring.data.redis.password` and comment out the Redisson `password` line. An empty string is not the same as no password. `application.yaml` already sets the profile to `local`. Do not add another profile. Keep passwords in the local yaml only. Do not put them in a commit message.
 2. **Import only an empty database.** Skip this if `system_users` already exists. Otherwise import `kalimdor-design/current/sql/` in order. The scripts use `CREATE TABLE IF NOT EXISTS` and can be run again:
@@ -350,7 +350,7 @@ Whether you write code, write product, or just started vibe coding, the work on 
 
 **Start a full-stack project from zero.** A new project usually means building the backend skeleton, the admin pages, and the mini-program entry separately, each with its own port, API prefix, and auth. The three sides are still not talking, and the business code has not started. Here one repository brings all three up: backend on `10101`, admin UI on `10100`, mini program on `/miniapp-api`. Login, permission, tenant, and audit come from starters and are ready to use. The cost is that code stays in the given layers; a call that skips a layer fails verification. Business work starts on day one.
 
-**Keep generated code under control.** When AI-written and hand-written code sit in the same project, names, layers, and error codes drift, and a review cannot tell which difference is intentional. Here one working slice is the template: the `kalimdor-sample` golden example covers all three clients, and APIs, pages, and error codes follow it. A new entity starts from the code generator; verification runs when the slice is done. The template owns the skeleton and the style. Business logic is still yours. New people and agents share one reference.
+**Keep generated code under control.** When AI-written and hand-written code sit in the same project, names, layers, and error codes drift, and a review cannot tell which difference is intentional. Here one working slice is the template: the `kalimdor-sample` golden example covers all three clients, and APIs, pages, and error codes follow it. A new entity starts from `scripts/tools/Codegen.java`; verification runs when the slice is done. The template owns the skeleton and the style. Business logic is still yours. New people and agents share one reference.
 
 **Give the system an AI wing.** If data only lives on screens, every number is a ticket, a wait, and a second check, and contracts and spreadsheets are typed in row by row. Here read and write on an entity are exposed as MCP tools under the same permission codes. An agent composes, calculates, and writes back in place; documents are extracted field by field and stored. Scope and audit rules are the same for agents and staff. An over-reach is blocked. Staff and agents use one data set and one permission set.
 
@@ -368,7 +368,7 @@ scripts/verify.ps1                       # any of the four steps failing exits n
 2. **Hand it to an agent.** Open the repository root in an agent that can read files, and paste the prompt from "Start for an agent" above. It reads [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and [kalimdor-design/README.md](kalimdor-design/README.md), then brings the backend and the admin UI up. The agent holds the same spec you do.
 3. **Run the demo.** Start the backend on `10101` and the admin UI on `10100`, open the sample module, and walk list, create, and edit. If `sample_item` supports create, read, update, and delete, the environment and the reading of the spec match. After login the sidebar shows System, Infrastructure, and the golden example.
 4. **Describe the scene.** Say it in plain language: who, in what situation, does what, and wants which result. For example, "At month end a buyer has to file a batch of contracts, and the numbers are on the scans." The agent writes a topic under `kalimdor-design/topics` and produces a versioned requirement, prototype, design, and implementation plan. You sign off.
-5. **Follow the plan.** Generate the skeleton, fill in the business logic, attach the menu and the table, and run the four verification steps. Each step closes on verification. What changed is written back into the docs, and the version moves with it. You get an entity that can ship.
+5. **Follow the plan.** Run `scripts/tools/Codegen.java` for the skeleton, fill in the business logic, attach the menu and the table, and run the four verification steps. Each step closes on verification. What changed is written back into the docs, and the version moves with it. You get an entity that can ship.
 
 Verification does not cover the intro site. Changes under `kalimdor-site` need their own `vue-tsc --noEmit` and `vite build`. A task is not done until `scripts/verify` passes.
 
@@ -472,8 +472,8 @@ Scale: 48 APIs (44 admin, 4 mini program), 44 admin pages, 4 log types, 7 mask p
 
 Install the toolchain, start the dependencies, initialize, edit config, start. After five steps all three clients run locally.
 
-1. **Install.** Java 25, MySQL 8.4, Redis 7, Maven, and pnpm. `java -version` reports 25.
-2. **Start dependencies.** From the repository root, `docker compose up -d`. MySQL is on `8106`, Redis on `8100`, database name `kalimdor`. Both containers are running.
+1. **Install.** Java 25, MySQL 8.0.44, Redis 8.10.2, Maven, and pnpm. `java -version` reports 25.
+2. **Start dependencies.** On Windows, confirm WSL first: `wsl --status` must work. If it does not, install WSL and open a new terminal. Install Docker Desktop with the WSL2 backend. Then, from the repository root, run `docker compose up -d`. MySQL is on `8106`, Redis on `8100`, database name `kalimdor`. Both containers are running.
 3. **Initialize.** Import `kalimdor-design/current/sql/` in order: `system.sql` → `infra.sql` → `auth.sql` → `sample.sql` → `quartz.sql` → `00-baseline-seed.sql`. Then set the admin password. The scaffold ships with none:
 
    ```powershell

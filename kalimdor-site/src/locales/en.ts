@@ -327,7 +327,7 @@ export const en: SiteCopy = {
       {
         n: '1',
         title: 'Install',
-        body: 'Java 25, MySQL 8.4, Redis 7, Maven, and pnpm.',
+        body: 'Java 25, MySQL 8.0.44, Redis 8.10.2, Maven, and pnpm.',
         done: 'java -version shows 25'
       },
       {
@@ -423,9 +423,9 @@ export const en: SiteCopy = {
       {
         title: 'Keep generated code under control',
         pain: 'When AI-written and hand-written code sit in the same project, names, layers, and error codes drift. A review cannot tell which difference is intentional.',
-        fix: 'One working slice is the template. The golden example covers all three clients, and APIs, pages, and error codes follow it. A new entity starts from the code generator, then verification runs. The template owns the skeleton and the style. Business logic is still yours.',
+        fix: 'One working slice is the template. The golden example covers all three clients, and APIs, pages, and error codes follow it. A new entity starts from scripts/tools/Codegen.java, then verification runs. The template owns the skeleton and the style. Business logic is still yours.',
         gain: 'New people and agents share one reference.',
-        tags: ['Sample', 'Generator', 'Verify']
+        tags: ['Sample', 'Codegen', 'Verify']
       },
       {
         title: 'Give the system an AI wing',
@@ -439,9 +439,12 @@ export const en: SiteCopy = {
   FLOW: {
     title: 'How to use it',
     lead: 'From the clone to the first business entity is five steps. The first three line up the machine and the understanding. The last two hand the work to an agent.',
+    repos: [
+      { name: 'GitHub', href: 'https://github.com/PortalDalaran/kalimdor-mono' },
+      { name: 'Gitee', href: 'https://gitee.com/aohee/kalimdor-mono' }
+    ],
     command: {
       lines: [
-        { bin: 'git clone <repo> kalimdor-mono', comment: '# clone' },
         { bin: 'docker compose up -d', comment: '# MySQL 8106 · Redis 8100' },
         { bin: 'scripts/verify.ps1', comment: '# any of the four steps failing exits non-zero' }
       ]
@@ -474,7 +477,7 @@ export const en: SiteCopy = {
       {
         n: '5',
         title: 'Follow the plan',
-        body: 'Generate the skeleton, fill in the business logic, attach the menu and the table, and run the four verification steps. Each step closes on verification. What changed is written back into the docs, and the version moves with it.',
+        body: 'Run scripts/tools/Codegen.java for the skeleton, fill in the business logic, attach the menu and the table, and run the four verification steps. Each step closes on verification. What changed is written back into the docs, and the version moves with it.',
         result: 'An entity that can ship'
       }
     ],
@@ -586,8 +589,8 @@ export const en: SiteCopy = {
       {
         no: '06',
         k: 'Handoff',
-        v: 'The golden example sets the style, codegen produces the skeleton, and scripts/verify decides done in four steps. A new owner reads the example instead of the whole old codebase.',
-        anchor: 'codegen · verify'
+        v: 'The golden example sets the style, scripts/tools/Codegen.java produces the skeleton, and scripts/verify decides done in four steps. A new owner reads the example instead of the whole old codebase.',
+        anchor: 'Codegen · verify'
       }
     ]
   },

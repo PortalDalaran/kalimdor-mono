@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 /**
  * 代码生成入参。
  *
- * <p>字段命名对齐金样例 `sample_item`：module=sample、entity=SampleItem、
+ * <p>字段命名对齐范例 `sample_item`：module=sample、entity=SampleItem、
  * table=sample_item、permissionPrefix=sample:item、displayName=示例内容。
  *
  * @param module         模块名，小写字母数字，如 {@code demo}

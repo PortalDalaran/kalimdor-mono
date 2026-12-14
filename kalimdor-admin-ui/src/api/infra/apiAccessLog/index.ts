@@ -25,10 +25,10 @@ export interface ApiAccessLogVO {
 
 // 查询列表API 访问日志
 export const getApiAccessLogPage = (params: PageParam) => {
-  return request.get({ url: '/infra/api-access-log/page', params })
+  return request.get({ url: '/infra/access-log/page', params })
 }
 
 // 导出API 访问日志
 export const exportApiAccessLog = (params) => {
-  return request.download({ url: '/infra/api-access-log/export-excel', params })
+  return request.download({ url: '/infra/access-log/export-excel', params })
 }

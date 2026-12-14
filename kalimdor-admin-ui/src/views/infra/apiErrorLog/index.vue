@@ -75,7 +75,7 @@
           plain
           @click="handleExport"
           :loading="exportLoading"
-          v-hasPermi="['infra:api-error-log:export']"
+          v-hasPermi="['infra:error-log:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
@@ -118,7 +118,7 @@
             link
             type="primary"
             @click="openDetail(scope.row as ApiErrorLogApi.ApiErrorLogVO)"
-            v-hasPermi="['infra:api-error-log:query']"
+            v-hasPermi="['infra:error-log:query']"
           >
             详细
           </el-button>
@@ -127,7 +127,7 @@
             type="primary"
             v-if="scope.row.processStatus === InfraApiErrorLogProcessStatusEnum.INIT"
             @click="handleProcess(scope.row.id, InfraApiErrorLogProcessStatusEnum.DONE)"
-            v-hasPermi="['infra:api-error-log:update-status']"
+            v-hasPermi="['infra:error-log:update-status']"
           >
             已处理
           </el-button>
@@ -136,7 +136,7 @@
             type="primary"
             v-if="scope.row.processStatus === InfraApiErrorLogProcessStatusEnum.INIT"
             @click="handleProcess(scope.row.id, InfraApiErrorLogProcessStatusEnum.IGNORE)"
-            v-hasPermi="['infra:api-error-log:update-status']"
+            v-hasPermi="['infra:error-log:update-status']"
           >
             已忽略
           </el-button>

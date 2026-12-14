@@ -39,7 +39,7 @@ INSERT INTO `system_menu` (`id`, `name`, `permission`, `type`, `sort`, `parent_i
 VALUES
 (1, '系统管理', '', 1, 10, 0, '/system', 'ep:setting', NULL, NULL, 0, b'1', b'1', b'1'),
 (2, '基础设施', '', 1, 20, 0, '/infra', 'ep:monitor', NULL, NULL, 0, b'1', b'1', b'1'),
-(3, '金样例', '', 1, 5, 0, '/sample', 'ep:star', NULL, NULL, 0, b'1', b'1', b'1')
+(3, '范例', '', 1, 5, 0, '/sample', 'ep:star', NULL, NULL, 0, b'1', b'1', b'1')
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 
 -- 5. 菜单：页面

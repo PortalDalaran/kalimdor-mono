@@ -14,7 +14,7 @@
 
 ## 完成定义（硬性）
 
-1. 新功能写法必须对齐金样例 `kalimdor-sample`（后端 + admin-ui + miniapp），禁止第二套页面骨架或 Mapper 注解 SQL。
+1. 新功能写法必须对齐范例 `kalimdor-sample`（后端 + admin-ui + miniapp），禁止第二套页面骨架或 Mapper 注解 SQL。
 2. 改代码前后按 `.cursor/rules/design-doc-sync.mdc` 读写设计文档。
 3. **未跑通 `scripts/verify`（或等价命令）不算完成。**
 4. 启动的 Node / Java 进程用完即关（见 `cleanup-node-processes` 规则）。
@@ -54,7 +54,7 @@ npm run type-check
 ./scripts/verify.sh
 ```
 
-## 金样例
+## 范例
 
 | 层 | 路径 |
 |---|---|
@@ -64,12 +64,11 @@ npm run type-check
 | 文档 | `kalimdor-design/current/modules/sample.md` |
 | 后端工具 | `kalimdor-design/current/framework-utils.md` |
 
-新业务实体不要手抄：用 codegen 按金样例生成整套三端代码（MCP 工具
-`codegen_scaffold_entity`，或不启服务的 CLI）。
+新业务实体不要手抄：用 CLI 按范例生成整套三端代码。
 
 ```bash
 java -cp kalimdor-server/kalimdor-modules/kalimdor-codegen/target/classes \
-     scripts/tools/CodegenPreview.java demo DemoItem demo_item item 演示内容 1_002_001
+     scripts/tools/Codegen.java demo DemoItem demo_item item 演示内容 1_002_001
 ```
 
 产物含后端模块（带 pom）、管理端 api/views、小程序 services/pages、菜单权限 SQL 与待办。
@@ -80,9 +79,9 @@ java -cp kalimdor-server/kalimdor-modules/kalimdor-codegen/target/classes \
 
 本机已有 `docker`，且仓库根 `docker compose up -d` 能拉到镜像时，按原流程走。
 
-没有 Docker 时，从 Docker 官网安装对应系统的 Docker Desktop，装完重开终端。安装需要管理员权限，不要静默安装。
+没有 Docker 时，从 Docker 官网安装对应系统的 Docker Desktop，装完重开终端。安装需要管理员权限，可能要重启，不要静默安装。Windows 上装 Docker 之前先确认 WSL。在 PowerShell 执行 `wsl --status`。没有就先安装 WSL，再装 Docker Desktop，使用 WSL2 后端，不要改成 Hyper-V。Mac 不安装这份 WSL。
 
-拉不到 Docker Hub 时，为 Docker 配置镜像加速器，再执行 `docker compose pull` 与 `docker compose up -d`。`docker-compose.yml` 要的是 `mysql:8.4` 和 `redis:7-alpine`。不要改这份文件来迁就别的版本。MinIO 不在 compose 里，跑 MySQL / Redis 时不要启动它。
+拉不到 Docker Hub 时，为 Docker 配置镜像加速器，再执行 `docker compose pull` 与 `docker compose up -d`。`docker-compose.yml` 使用 `mysql:8.0.44` 和 `redis:8.10.2`。MinIO 不在 compose 里，跑 MySQL / Redis 时不要启动它。
 
 ## 禁止
 

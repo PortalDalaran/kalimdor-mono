@@ -1,4 +1,4 @@
--- sample 模块建表（金样例）
+-- sample 模块建表（范例）
 -- MySQL 8+
 
 CREATE TABLE IF NOT EXISTS `sample_item` (
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS `sample_item` (
   `tenant_id`   bigint       NOT NULL DEFAULT 0 COMMENT '租户编号',
   PRIMARY KEY (`id`),
   KEY `idx_sample_item_tenant_status` (`tenant_id`, `status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='示例内容（金样例）';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='示例内容（范例）';
 
 CREATE TABLE IF NOT EXISTS `member_info` (
   `id`              bigint       NOT NULL AUTO_INCREMENT COMMENT '编号',
@@ -41,8 +41,3 @@ CREATE TABLE IF NOT EXISTS `member_info` (
   UNIQUE KEY `uk_tenant_openid` (`tenant_id`, `wx_openid`),
   KEY `idx_member_phone` (`tenant_id`, `phone`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='会员（小程序账号）';
-
--- 菜单示例（按实际 system_menu 结构手工调整后执行）：
--- INSERT INTO system_menu (name, permission, type, sort, parent_id, path, component, status, ...)
--- VALUES ('示例内容', '', 2, 100, <父ID>, 'item', 'sample/item/index', 0, ...);
--- 按钮权限：sample:item:query / create / update / delete

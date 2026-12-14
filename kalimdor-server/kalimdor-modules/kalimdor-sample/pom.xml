@@ -11,7 +11,7 @@
     <artifactId>kalimdor-sample</artifactId>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
-    <description>金样例模块：会员认证支撑 + sample_item 竖切，专供 AI 抄写</description>
+    <description>业务实体竖切（范例：会员认证支撑 + sample_item，专供 AI 抄写）</description>
     <modules>
         <module>kalimdor-sample-api</module>
         <module>kalimdor-sample-biz</module>

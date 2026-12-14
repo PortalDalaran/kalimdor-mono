@@ -8,4 +8,4 @@ cd kalimdor-launcher && mvn spring-boot:run
 # http://localhost:10101
 ```
 
-金样例：`kalimdor-modules/kalimdor-sample`。新功能照此抄。
+范例：`kalimdor-modules/kalimdor-sample`。新功能照此抄。

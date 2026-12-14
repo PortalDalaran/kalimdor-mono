@@ -1,5 +1,5 @@
 /**
- * 示例内容 API（金样例，新功能请照此抄）
+ * 示例内容 API（范例，新功能请照此抄）
  */
 const { request } = require('../utils/request');
 

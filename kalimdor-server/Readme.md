@@ -40,6 +40,6 @@
 |              | auth      | 鉴权模块，包括验证码、登录鉴权、OAuth                       | kalimdor-auth              |
 |              | system    | 系统管理模块，包括：用户、RBAC对象、租户、                     | kalimdor-system            |
 |              | infra     | 基础模块，包括：字典、文件                               | kalimdor-infra             |
-|              | sample    | 金样例模块，新业务照此抄                                | kalimdor-sample            |
+|              | sample    | 范例模块，新业务照此抄                                | kalimdor-sample            |
 
 # 2.

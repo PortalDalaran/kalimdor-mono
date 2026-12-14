@@ -1,4 +1,4 @@
-<!-- 脚手架页第 3 屏：从拉代码到第一个业务，五步轨道 + 三条起手命令 -->
+<!-- 脚手架页第 3 屏：从拉代码到第一个业务，五步轨道 + GitHub / Gitee 地址与起手命令 -->
 <script setup lang="ts">
 import { useCopy } from '../i18n'
 import MonoHead from './MonoHead.vue'
@@ -23,6 +23,16 @@ const { FLOW, CHROME } = useCopy()
       </div>
 
       <div class="cmd">
+        <p v-for="repo in FLOW.repos" :key="repo.name" class="cmd__line">
+          <span class="cmd__prompt" aria-hidden="true">$</span>
+          <span class="cmd__bin">
+            git clone
+            <a class="cmd__link" :href="repo.href" target="_blank" rel="noopener noreferrer">{{
+              repo.href
+            }}</a>
+          </span>
+          <span class="cmd__comment"># {{ repo.name }}</span>
+        </p>
         <p v-for="line in FLOW.command.lines" :key="line.bin" class="cmd__line">
           <span class="cmd__prompt" aria-hidden="true">$</span>
           <span class="cmd__bin">{{ line.bin }}</span>
@@ -140,6 +150,17 @@ const { FLOW, CHROME } = useCopy()
 
 .cmd__bin {
   color: var(--m-console-ink);
+  overflow-wrap: anywhere;
+}
+
+.cmd__link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.cmd__link:hover {
+  border-bottom-color: currentColor;
 }
 
 .cmd__comment {

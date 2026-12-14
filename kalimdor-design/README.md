@@ -24,7 +24,7 @@ system.sql -> infra.sql -> auth.sql -> sample.sql -> quartz.sql -> 00-baseline-s
 
 `system/infra/auth.sql` 由 `scripts/tools/DdlExporter.java` 从 DO 源码生成，
 `00-baseline-seed.sql` 由 `scripts/tools/gen-seed.ps1` 生成（菜单权限码取自后端 `@PreAuthorize`），
-两者都不要手改，改了 DO 或权限码就重跑。`sample.sql` 是手写的金样例脚本。
+两者都不要手改，改了 DO 或权限码就重跑。`sample.sql` 是手写的范例脚本。
 
 种子不含任何口令与密钥：管理员口令用 `scripts/hash-password.ps1` 自行生成后回填，
 OAuth2 客户端 secret 需替换占位符，详见种子文件头。
@@ -34,5 +34,5 @@ OAuth2 客户端 secret 需替换占位符，详见种子文件头。
 | auth | [auth.md](current/modules/auth.md) | `kalimdor-auth` |
 | system | [system.md](current/modules/system.md) | `kalimdor-system` |
 | infra | [infra.md](current/modules/infra.md) | `kalimdor-infra` |
-| sample | [sample.md](current/modules/sample.md) | `kalimdor-sample`（金样例） |
-| codegen | [codegen.md](current/modules/codegen.md) | `kalimdor-codegen` |
+| sample | [sample.md](current/modules/sample.md) | `kalimdor-sample`（范例） |
+| codegen | [codegen.md](current/modules/codegen.md) | `kalimdor-codegen`，入口 `scripts/tools/Codegen.java` |

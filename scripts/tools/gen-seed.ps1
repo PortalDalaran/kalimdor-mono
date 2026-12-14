@@ -14,7 +14,7 @@ $out = Join-Path $repo "kalimdor-design\current\sql\00-baseline-seed.sql"
 $dirs = @(
   @{ id = 1; name = "系统管理"; path = "system"; icon = "ep:setting"; sort = 10 },
   @{ id = 2; name = "基础设施"; path = "infra"; icon = "ep:monitor"; sort = 20 },
-  @{ id = 3; name = "金样例"; path = "sample"; icon = "ep:star"; sort = 5 }
+  @{ id = 3; name = "范例"; path = "sample"; icon = "ep:star"; sort = 5 }
 )
 
 # 页面菜单：id, p=父目录, name, path, c=组件, cn=组件名, perm=权限前缀, visible

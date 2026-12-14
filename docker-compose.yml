@@ -5,7 +5,7 @@
 #   docker compose up -d
 services:
   mysql:
-    image: mysql:8.4
+    image: mysql:8.0.44
     container_name: kalimdor-mysql
     ports:
       - "8106:3306"
@@ -23,7 +23,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7-alpine
+    image: redis:8.10.2
     container_name: kalimdor-redis
     ports:
       - "8100:6379"
