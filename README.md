@@ -20,14 +20,16 @@ Kalimdor 是一套已经能跑的管理后台框架。Kalimdor-Mono 是建在它
 
 可以贴给 Agent 的原话：
 
-> 按仓库根 README 的「给 AI 的启动」把 Kalimdor 跑起来。工作目录是仓库根。跑通的标准是：后端 10101、管理端 10100、账号 admin 能登录、`sample_item` 能增删改查。不要改业务代码，不要提交口令。进程留着，不要在结束时关掉。
+> 按仓库根 README 的「给 AI 的启动」把 Kalimdor 跑起来。工作目录是仓库根。跑通的标准是：后端 10101、管理端 10100、账号 admin 能登录、`sample_item` 能增删改查。不要改业务代码，不要提交口令。进程留着，不要在结束时关掉。Windows 上先提示用户安装 WSL2，优先 WSL 3.0.5.0，离线包用本节的直链；装好并重开终端后，再用 WSL2 后端装 Docker。不要静默安装。
 
 先读这四份，再执行命令：
 
 - [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)
 - [kalimdor-design/README.md](kalimdor-design/README.md)、[kalimdor-design/CONVENTIONS.md](kalimdor-design/CONVENTIONS.md)
 
-环境：Java 25、Maven、pnpm、Docker。`java -version` 必须是 25。缺 Java、Maven 或 pnpm 就停下来说明缺什么，不要换一套运行时。Windows 上装 Docker 之前先执行 `wsl --status`。没有 WSL，或没有 Docker，或 `docker compose` 拉不到镜像时，按 [CLAUDE.md](CLAUDE.md)「国内环境：Docker 与镜像」处理，再继续。Docker Desktop 用 WSL2 后端安装。
+环境：Java 25、Maven、pnpm、Docker。`java -version` 必须是 25。缺 Java、Maven 或 pnpm 就停下来说明缺什么，不要换一套运行时。
+
+Windows 上初始化时，先提示用户安装 WSL2，优先用 WSL 3。在 PowerShell 执行 `wsl --status` 和 `wsl --version`。没有 WSL、默认版本不是 2、`wsl --version` 跑不了，或版本低于 3.0 时，停下来把离线包交给用户：[wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi)（367788032 字节）。安装需要管理员权限，可能要重启，不要静默安装。请用户装完并重开终端后再继续。已经有能用的 WSL2、版本低于 3 时，同样给出这个离线包，提示换成 3.0.5.0；用户明确说沿用当前版本，再继续。Mac 不装这份 WSL。WSL 就绪后安装 Docker Desktop，后端用 WSL2。没有 `docker`，或 `docker compose` 拉不到镜像时，再按 [CLAUDE.md](CLAUDE.md)「国内环境：Docker 与镜像」处理。
 
 1. **对齐数据库，不要新造第三套配置。** 先读 `kalimdor-server/kalimdor-launcher/src/main/resources/application-local.yaml` 里的数据源和 Redis，试连。连得上就用它，不要改。连不上再在仓库根执行 `docker compose up -d`，等到 `kalimdor-mysql`、`kalimdor-redis` 都是 healthy，然后把 yaml 改成与 `docker-compose.yml` 一致：MySQL `localhost:8106`、库 `kalimdor`、用户 `root`、密码 `kalimdor`；Redis `localhost:8100`、无密码。无密码时删掉或注释 `spring.data.redis.password`，并注释 Redisson 的 `password` 行，不要写成空字符串。`application.yaml` 的 profile 已是 `local`，不要再加一套 profile。口令只留在本地 yaml，不要写进提交说明。
 2. **空库才导入。** 库里已有 `system_users` 就跳过。否则按这个顺序导入 `kalimdor-design/current/sql/`，脚本是 `CREATE TABLE IF NOT EXISTS`，可以重跑：
@@ -107,11 +109,13 @@ Kalimdor 是一套已经能跑的管理后台框架。Kalimdor-Mono 是建在它
 
 ```bash
 git clone <repo> kalimdor-mono          # 拉下来
+# Windows：先装 WSL2，优先 WSL 3.0.5.0
+# 离线包 https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi
 docker compose up -d                     # MySQL 8106 · Redis 8100
 scripts/verify.ps1                       # 四步任一失败即非 0
 ```
 
-1. **拉下来。** 克隆仓库，起 MySQL 与 Redis，先跑一次验收。四步都过，环境就是干净的；哪一步红，先修环境，再写代码。本地能编译、能建库。
+1. **拉下来。** 克隆仓库。Windows 先装 WSL2，优先 WSL 3，离线包 [wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi)（367788032 字节），Docker Desktop 用 WSL2 后端。然后起 MySQL 与 Redis，先跑一次验收。四步都过，环境就是干净的；哪一步红，先修环境，再写代码。本地能编译、能建库。
 2. **交给 Agent。** 把仓库根目录开进一个能读文件的 Agent，把上文「给 AI 的启动」里那段原话贴给它。它会先读 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md) 与 [kalimdor-design/README.md](kalimdor-design/README.md)，再把后端和管理端拉起来。Agent 手里有同一份规范。
 3. **跑通 demo。** 起后端 `10101`、管理端 `10100`，把 sample 模块点开，列表、新增、编辑走一遍。`sample_item` 能增删改查，说明环境和理解对得上。登录后左侧应能看到「系统管理」「基础设施」「范例」。
 4. **讲场景。** 用人话告诉它：谁、在什么情况下、要做什么、想拿到什么结果。例如「采购员月底要把一批合同录进系统，编号在扫描件上」。它写进 `kalimdor-design/topics`，出带版本的需求、原型、设计文档与实施计划，你拍板。
@@ -220,7 +224,7 @@ Spec-Code Dual-loop Development（自创）。规范驱动代码，代码回证�
 装环境、起依赖、初始化、改配置、启动。五步之后三端都在本地跑起来。
 
 1. **装环境。** Java 25、MySQL 8.0.44、Redis 8.10.2、Maven、pnpm。`java -version` 显示 25。
-2. **起依赖。** Windows 先确认 WSL：`wsl --status` 能用再继续。没有就先安装 WSL，并重开终端。Docker Desktop 用 WSL2 后端安装。然后在仓库根执行 `docker compose up -d`。MySQL 在 `8106`，Redis 在 `8100`，库名 `kalimdor`。两个容器是 running。
+2. **起依赖。** Windows 先安装 WSL2，优先用 WSL 3。执行 `wsl --status` 和 `wsl --version`。没有 WSL，或版本低于 3，就下载离线包 [wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi)（367788032 字节），装好并重开终端。Docker Desktop 用 WSL2 后端安装。然后在仓库根执行 `docker compose up -d`。MySQL 在 `8106`，Redis 在 `8100`，库名 `kalimdor`。两个容器是 running。
 3. **初始化。** 按顺序导入 `kalimdor-design/current/sql/`：`system.sql` → `infra.sql` → `auth.sql` → `sample.sql` → `quartz.sql` → `00-baseline-seed.sql`。表建完后设管理员口令（脚手架不内置任何口令）：
 
    ```powershell
@@ -273,14 +277,16 @@ You are at the repository root. Bring the backend and the admin UI up on this ma
 
 Paste this to the agent:
 
-> Follow "Start for an agent" in the repository root README and bring Kalimdor up. The working directory is the repository root. Done means: backend on 10101, admin UI on 10100, user admin can log in, and `sample_item` supports create, read, update, and delete. Do not change business code. Do not commit passwords. Leave the processes running.
+> Follow "Start for an agent" in the repository root README and bring Kalimdor up. The working directory is the repository root. Done means: backend on 10101, admin UI on 10100, user admin can log in, and `sample_item` supports create, read, update, and delete. Do not change business code. Do not commit passwords. Leave the processes running. On Windows, first tell the user to install WSL2, preferably WSL 3.0.5.0, using the offline link in this section. After they install it and open a new terminal, install Docker Desktop with the WSL2 backend. Do not install it silently.
 
 Read these four files before any command:
 
 - [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)
 - [kalimdor-design/README.md](kalimdor-design/README.md), [kalimdor-design/CONVENTIONS.md](kalimdor-design/CONVENTIONS.md)
 
-Toolchain: Java 25, Maven, pnpm, Docker. `java -version` must report 25. If Java, Maven, or pnpm is missing, stop and say which. Do not switch runtimes. On Windows, run `wsl --status` before installing Docker. If WSL is missing, Docker is missing, or `docker compose` cannot pull images, follow 「国内环境：Docker 与镜像」 in [CLAUDE.md](CLAUDE.md) before continuing. Install Docker Desktop with the WSL2 backend.
+Toolchain: Java 25, Maven, pnpm, Docker. `java -version` must report 25. If Java, Maven, or pnpm is missing, stop and say which. Do not switch runtimes.
+
+On Windows, before Docker, tell the user to install WSL2, preferably WSL 3. In PowerShell run `wsl --status` and `wsl --version`. If WSL is missing, the default version is not 2, `wsl --version` does not run, or the version is below 3.0, stop and give the user the offline package: [wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi) (367788032 bytes). Installing needs an administrator and may reboot. Do not install it silently. Continue only after the user installs it and opens a new terminal. If WSL2 already works and only the version is below 3, still give this package and ask them to move to 3.0.5.0. Continue on the current version only if they say so. Do not install this WSL package on macOS. After WSL is ready, install Docker Desktop with the WSL2 backend. If `docker` is missing, or `docker compose` cannot pull images, follow 「国内环境：Docker 与镜像」 in [CLAUDE.md](CLAUDE.md).
 
 1. **Align the database. Do not invent a third config.** Read the datasource and Redis in `kalimdor-server/kalimdor-launcher/src/main/resources/application-local.yaml` and try to connect. If it connects, use it and do not edit it. If it does not, run `docker compose up -d` from the repository root, wait until `kalimdor-mysql` and `kalimdor-redis` are healthy, then change the yaml to match `docker-compose.yml`: MySQL `localhost:8106`, database `kalimdor`, user `root`, password `kalimdor`; Redis `localhost:8100` with no password. With no Redis password, delete or comment out `spring.data.redis.password` and comment out the Redisson `password` line. An empty string is not the same as no password. `application.yaml` already sets the profile to `local`. Do not add another profile. Keep passwords in the local yaml only. Do not put them in a commit message.
 2. **Import only an empty database.** Skip this if `system_users` already exists. Otherwise import `kalimdor-design/current/sql/` in order. The scripts use `CREATE TABLE IF NOT EXISTS` and can be run again:
@@ -360,11 +366,13 @@ From the clone to the first business entity is five steps. The first three line 
 
 ```bash
 git clone <repo> kalimdor-mono          # clone
+# Windows: install WSL2 first, preferably WSL 3.0.5.0
+# offline package https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi
 docker compose up -d                     # MySQL 8106 · Redis 8100
 scripts/verify.ps1                       # any of the four steps failing exits non-zero
 ```
 
-1. **Clone it.** Clone the repo, start MySQL and Redis, and run verification once. If all four steps pass, the environment is clean. If one is red, fix the environment before writing code. The project compiles and the schema loads.
+1. **Clone it.** Clone the repo. On Windows, install WSL2 first, preferably WSL 3, from the offline package [wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi) (367788032 bytes), and install Docker Desktop with the WSL2 backend. Then start MySQL and Redis, and run verification once. If all four steps pass, the environment is clean. If one is red, fix the environment before writing code. The project compiles and the schema loads.
 2. **Hand it to an agent.** Open the repository root in an agent that can read files, and paste the prompt from "Start for an agent" above. It reads [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and [kalimdor-design/README.md](kalimdor-design/README.md), then brings the backend and the admin UI up. The agent holds the same spec you do.
 3. **Run the demo.** Start the backend on `10101` and the admin UI on `10100`, open the sample module, and walk list, create, and edit. If `sample_item` supports create, read, update, and delete, the environment and the reading of the spec match. After login the sidebar shows System, Infrastructure, and the golden example.
 4. **Describe the scene.** Say it in plain language: who, in what situation, does what, and wants which result. For example, "At month end a buyer has to file a batch of contracts, and the numbers are on the scans." The agent writes a topic under `kalimdor-design/topics` and produces a versioned requirement, prototype, design, and implementation plan. You sign off.
@@ -473,7 +481,7 @@ Scale: 48 APIs (44 admin, 4 mini program), 44 admin pages, 4 log types, 7 mask p
 Install the toolchain, start the dependencies, initialize, edit config, start. After five steps all three clients run locally.
 
 1. **Install.** Java 25, MySQL 8.0.44, Redis 8.10.2, Maven, and pnpm. `java -version` reports 25.
-2. **Start dependencies.** On Windows, confirm WSL first: `wsl --status` must work. If it does not, install WSL and open a new terminal. Install Docker Desktop with the WSL2 backend. Then, from the repository root, run `docker compose up -d`. MySQL is on `8106`, Redis on `8100`, database name `kalimdor`. Both containers are running.
+2. **Start dependencies.** On Windows, install WSL2 first, preferably WSL 3. Run `wsl --status` and `wsl --version`. If WSL is missing, or the version is below 3, download the offline package [wsl.3.0.5.0.x64.msi](https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi) (367788032 bytes), install it, and open a new terminal. Install Docker Desktop with the WSL2 backend. Then, from the repository root, run `docker compose up -d`. MySQL is on `8106`, Redis on `8100`, database name `kalimdor`. Both containers are running.
 3. **Initialize.** Import `kalimdor-design/current/sql/` in order: `system.sql` → `infra.sql` → `auth.sql` → `sample.sql` → `quartz.sql` → `00-baseline-seed.sql`. Then set the admin password. The scaffold ships with none:
 
    ```powershell

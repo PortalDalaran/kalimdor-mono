@@ -329,8 +329,8 @@ export const QUICKSTART = {
     {
       n: '2',
       title: '起依赖',
-      body: 'docker compose up -d，MySQL 在 8106，Redis 在 8100，库名 kalimdor。',
-      done: '两个容器是 running'
+      body: 'Windows 先装 WSL2，优先 WSL 3，离线包 https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi 。Docker Desktop 用 WSL2 后端，再执行 docker compose up -d。MySQL 在 8106，Redis 在 8100，库名 kalimdor。',
+      done: 'WSL2 可用，两个容器是 running'
     },
     {
       n: '3',
@@ -457,7 +457,7 @@ export const FLOW = {
     {
       n: '1',
       title: '拉下来',
-      body: '克隆仓库，起 MySQL 与 Redis，先跑一次验收。四步都过，环境就是干净的；哪一步红，先修环境，别急着写代码。',
+      body: '克隆仓库。Windows 先装 WSL2，优先 WSL 3，离线包 https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi 。然后起 MySQL 与 Redis，先跑一次验收。四步都过，环境就是干净的；哪一步红，先修环境，别急着写代码。',
       result: '本地能编译、能建库'
     },
     {

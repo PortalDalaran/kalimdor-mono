@@ -333,8 +333,8 @@ export const en: SiteCopy = {
       {
         n: '2',
         title: 'Compose',
-        body: 'docker compose up -d. MySQL on 8106, Redis on 8100, database name kalimdor.',
-        done: 'Both containers are running'
+        body: 'On Windows, install WSL2 first, preferably WSL 3, from https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi . Then install Docker Desktop with the WSL2 backend and run docker compose up -d. MySQL on 8106, Redis on 8100, database name kalimdor.',
+        done: 'WSL2 is available and both containers are running'
       },
       {
         n: '3',
@@ -453,7 +453,7 @@ export const en: SiteCopy = {
       {
         n: '1',
         title: 'Clone',
-        body: 'Clone the repo, start MySQL and Redis, and run verification once. If all four steps pass, the environment is clean. If one is red, fix the environment before writing code.',
+        body: 'Clone the repo. On Windows, install WSL2 first, preferably WSL 3, from https://f-mono.kalimdor.top/wsl.3.0.5.0.x64.msi . Then start MySQL and Redis, and run verification once. If all four steps pass, the environment is clean. If one is red, fix the environment before writing code.',
         result: 'It compiles and the schema loads'
       },
       {
