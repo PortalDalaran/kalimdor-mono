@@ -142,8 +142,8 @@ const { COOP_STEPS, CHROME } = useCopy()
 
 .why__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
   padding: 0;
   margin: 0;
   list-style: none;

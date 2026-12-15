@@ -102,7 +102,7 @@ export const en: SiteCopy = {
         id: 'band',
         code: 'L2',
         label: 'Security',
-        small: 'across every layer',
+        small: 'cuts across layers',
         text: 'Token auth → RBAC → data permission → tenant context → four audit logs',
         impl: 'TokenAuthenticationFilter · DeptDataPermissionRule'
       },
@@ -392,10 +392,10 @@ export const en: SiteCopy = {
     brand: 'Kalimdor-Mono',
     tag: 'AI co-development scaffold',
     claim: ['The code base', 'for the agent era'],
-    lede: 'Built after practicing vibe coding on the Kalimdor admin console, then shaped by the SCDD closed loop, with stability and trust as the goal.',
+    lede: 'Built after practicing vibe coding on the Kalimdor admin console, then shaped by the SCDD dual loop, with stability and trust as the goal.',
     points: [
       {
-        k: 'SCDD closed loop',
+        k: 'SCDD dual loop',
         tag: 'Original',
         v: 'Spec-Code Dual-loop Development: the spec drives the code, and the code proves the spec. Plan, docs, and code stay aligned. Agent output stays inside the spec.'
       },
@@ -502,7 +502,7 @@ export const en: SiteCopy = {
     ]
   },
   SCDD: {
-    title: 'SCDD closed loop',
+    title: 'SCDD dual loop',
     tag: 'Original',
     full: 'Spec-Code Dual-loop Development',
     lead: 'The spec drives the code, and the code proves the spec. Plan, docs, and code stay aligned. Agent output stays inside the spec.',
@@ -533,20 +533,20 @@ export const en: SiteCopy = {
     { href: '#faq', label: 'FAQ' }
   ],
   COOP_INTRO: {
-    claim: ['Upgrade the system you have.', 'Bring digital assets into the AI era.'],
-    lede: 'The system still runs. It has just hit the ceiling: a mini program, an agent API, an MLPS review, a domestic database — each change touches three places. We move the whole system onto the new stack in one cutover. We do not stop halfway between old and new.',
+    claim: ['After the upgrade, the agent takes the daily work', 'People focus on growth'],
+    lede: 'Order entry, reconciliation, data analysis: this daily work is done by the agent now, through the same permissions and the same audit trail, with every action booked. People step out of it and put their hours on growth: which line deserves more investment, which customer deserves a call, which definition needs changing.',
     facts: [
       {
-        k: 'Scope',
-        v: 'Backend, admin UI, mini program, and external APIs are replaced together. No more patches on the old code.'
+        k: 'How it is built',
+        v: 'Rebuilt on the scaffold, not hand-rewritten: the example sets the pattern, codegen emits the skeleton, verify decides done. Run the same job ten times, get the same thing.'
       },
       {
-        k: 'Cutover',
-        v: 'Rehearse the migration, reconcile old and new in parallel, and switch traffic in one window after the diff is zero.'
+        k: 'How the agent gets in',
+        v: '/mcp-api ships on day one: reads, writes and exports pass permissions and audit first, with risk tiers and rate limits wired at tool registration.'
       },
       {
-        k: 'Handoff',
-        v: 'Source, docs, and deploy scripts arrive with each phase. You maintain it afterward, or we keep it.'
+        k: 'When it shows',
+        v: 'From cutover day: daily operations, metric deviations and inspection move into the agent one piece at a time. Which pieces go first is your call.'
       }
     ]
   },
@@ -554,7 +554,6 @@ export const en: SiteCopy = {
     no: '02',
     name: 'Gains',
     note: 'Six things · ready when the system moves',
-    lead: 'These six are not a new pitch. They are modules already running in the repo. When the system moves, they are yours.',
     rows: [
       {
         no: '01',
@@ -583,14 +582,14 @@ export const en: SiteCopy = {
       {
         no: '05',
         k: 'Agents',
-        v: 'Agents come in through /mcp-api. Reads and writes use the same permission and audit. Risk grade, rate limit, and audit attach when a tool is registered. An over-reach is blocked.',
+        v: 'Agents come in through /mcp-api, and the daily work of order entry, lookups, exports and reports goes through there first. Reads and writes use the same permission and audit. Risk grade, rate limit, and audit attach when a tool is registered. An over-reach is blocked.',
         anchor: 'MCP · audit'
       },
       {
         no: '06',
-        k: 'Handoff',
-        v: 'The golden example sets the style, scripts/tools/Codegen.java produces the skeleton, and scripts/verify decides done in four steps. A new owner reads the example instead of the whole old codebase.',
-        anchor: 'Codegen · verify'
+        k: 'Keeping it up',
+        v: 'The agent joins inspection and triage, acts on playbooks, and its actions land in the same audit trail. Swap a vendor by changing the implementation, not the business code.',
+        anchor: 'inspection · rollback'
       }
     ]
   },
@@ -615,7 +614,7 @@ export const en: SiteCopy = {
       {
         n: '03',
         title: 'Rebuild',
-        body: 'Stand the new system up. Run the migration at least twice. Keep old and new side by side and reconcile table by table until the diff is zero. This stretch costs the most people and saves the most later.',
+        body: 'Stand the new system up on JDK 25 + Spring Boot 3.5 + Vue 3. The example sets the style and scripts/tools/Codegen.java produces the skeleton. Run the migration at least twice. Keep old and new side by side and reconcile table by table until the diff is zero. This stretch costs the most people and saves the most later.',
         out: 'A running system · migration scripts · reconciliation'
       },
       {
@@ -629,6 +628,10 @@ export const en: SiteCopy = {
     whyLede:
       'Patching looks safer. In practice two systems live side by side: APIs stay compatible, tests run twice, and one requirement is changed in two places. A full replacement keeps that cost inside a few weeks. Afterward there is one codebase.',
     why: [
+      {
+        k: 'One entry',
+        v: 'Opening an agent entry inside the old architecture means another patch on old code. After the rebuild the entry is already there.'
+      },
       {
         k: 'One acceptance',
         v: 'Every day the two systems coexist, someone watches both, and tests run twice.'
@@ -655,7 +658,7 @@ export const en: SiteCopy = {
       },
       {
         k: 'Source as you go',
-        v: 'Not one archive at the end. Each phase ends with the mapping, the migration scripts, and the deploy scripts in the repository.'
+        v: 'Each phase ends with a set: the mapping, the migration scripts, and the deploy scripts in the repository. No single archive at the end.'
       }
     ],
     bounds: [
@@ -672,6 +675,10 @@ export const en: SiteCopy = {
         v: 'You decide what historical data means. Cleanup rules can be discussed. Which rows count as correct is a business call.'
       },
       {
+        k: 'How much AI takes on depends on definitions',
+        v: 'Where definitions are messy or fields do not line up, the agent can only flag anomalies, not take the work. Sort the definitions first; then taking over is a real conversation.'
+      },
+      {
         k: 'No local patches',
         v: 'A job that only changes a few screens is usually a poor fit. The result is still the old architecture, and it has to be replaced again.'
       }
@@ -680,7 +687,7 @@ export const en: SiteCopy = {
   COOP_FAQ: {
     no: '05',
     name: 'FAQ',
-    note: 'Five questions · the ones that decide',
+    note: 'Six questions · the ones that decide',
     items: [
       {
         q: 'Does the service have to stop?',
@@ -699,6 +706,10 @@ export const en: SiteCopy = {
         a: 'Priced by phase. The inventory phase is listed on its own, and it is the smallest. If that conversation does not hold, both sides stop there.'
       },
       {
+        q: 'What is left for people once the agent takes over?',
+        a: 'Judgement and the outside world: reading the list, deciding whether to chase it, talking to customers, writing the rules. Order entry, reconciliation, reports and inspection go to the agent. Which pieces move first, and which never do, is settled before cutover.'
+      },
+      {
         q: 'Who maintains it afterward?',
         a: 'Either way. Hand it to your team: source, docs, and deploy scripts are in the repository. Or we keep it on a yearly retainer, with routine checks and emergency fixes.'
       }
@@ -710,7 +721,7 @@ export const en: SiteCopy = {
     items: [
       'Rough scale: how many tables, how many clients, how many machines',
       'Stack and deploy: language, framework, and where it runs',
-      'The two or three things you most want: a new client, AI, MLPS, a database change'
+      'The two or three things you most want: a new client, MLPS, a database change, and which daily jobs the agent should take first'
     ],
     note: 'The first conversation signs nothing. A wrong read does not cost you.'
   },

@@ -11,8 +11,6 @@ const { COOP_GAINS } = useCopy()
     <div class="wrap">
       <SectionHead :name="COOP_GAINS.name" :note="COOP_GAINS.note" />
 
-      <p class="lead">{{ COOP_GAINS.lead }}</p>
-
       <div class="rows">
         <div v-for="row in COOP_GAINS.rows" :key="row.k" class="row">
           <p class="row__no">{{ row.no }}</p>
@@ -29,14 +27,6 @@ const { COOP_GAINS } = useCopy()
 .sec {
   padding: 88px 0 0;
   scroll-margin-top: calc(var(--header-h) + 12px);
-}
-
-.lead {
-  max-width: 42em;
-  margin: -18px 0 30px;
-  color: var(--f-ink-2);
-  font-size: 13.5px;
-  line-height: 1.9;
 }
 
 .rows {
@@ -109,10 +99,6 @@ const { COOP_GAINS } = useCopy()
 @media (max-width: 720px) {
   .sec {
     padding-top: 64px;
-  }
-
-  .lead {
-    margin-top: -10px;
   }
 
   .row {
